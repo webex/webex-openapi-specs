@@ -25,7 +25,8 @@
       "description": "APIs for scheduling and managing callbacks for customers."
     },
     {
-      "name": "Tasks"
+      "name": "Tasks",
+      "description": "Operations for contact center tasks."
     },
     {
       "name": "DNC Management",
@@ -66699,20 +66700,8 @@
           "Tasks"
         ],
         "summary": "Create Task",
-        "description": "This feature is currently in Beta. Contact your Cisco team if you want access to this feature.\n\nCreates a new contact center task using the v2 task contract. The request body must include a `channelType` discriminator to select the task variant — `workItem` for structured form tasks, `customMessaging` for conversational messaging tasks, or `telephony` for voice tasks.\n\nOn success, returns a `201` response containing the task ID, which can be used to track the task lifecycle.\n\nRequires `cjp:task_write` OAuth scope. For partner-initiated inbound tasks (`workItem`, `customMessaging`), the `cjp:task_write` scope must be present in the partner application's access token. When an authenticated agent initiates an outdial (`telephony`) task, ensure the `cjp:task_write` scope is included in the agent's access token.",
+        "description": "Creates a new contact center task using the v2 task contract. The request body must include a `channelProperties.channelType` discriminator to select the task variant — `workItem` for structured form tasks, `customMessaging` for conversational messaging tasks, or `telephony` for voice tasks.\n\nOn success, returns a `202` response containing the task ID, which can be used to track the task lifecycle.\n\nFor partner-initiated inbound tasks (`workItem`, `customMessaging`), use an access token from a Service App authorized for the customer organization. The token must include the `cjp:task_write` OAuth scope. When an authenticated agent initiates an outdial (`telephony`) task, ensure the `cjp:task_write` scope is included in the agent's access token.",
         "operationId": "createTaskRouteV2",
-        "parameters": [
-          {
-            "name": "Authorization",
-            "in": "header",
-            "description": "Bearer token used to authorize the request.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "example": "Bearer <AuthToken>"
-          }
-        ],
         "requestBody": {
           "description": "Request body to create a v2 task.",
           "content": {
@@ -66725,24 +66714,23 @@
                   "summary": "Create a workItem task",
                   "value": {
                     "origin": {
-                      "id": "customer@domain.com",
-                      "name": "Customer Name"
+                      "address": "customer@domain.com",
+                      "name": "Customer Name",
+                      "type": "customerAddress"
                     },
                     "destination": {
-                      "id": "customer-support@biz.com",
+                      "address": "customer-support@biz.com",
                       "type": "businessAddress"
                     },
-                    "channelType": "workItem",
-                    "channel": "support-form",
-                    "channelParams": {
-                      "type": "work-item-form",
+                    "channelProperties": {
+                      "channelType": "workItem",
+                      "channel": "support-form",
                       "message": {
+                        "type": "work-item-form",
+                        "direction": "inbound",
                         "aliasId": "msg-001",
-                        "workItemData": {
-                          "name": "customer name",
-                          "email": "customer@domain.com"
-                        },
-                        "timestamp": 1732786800000
+                        "workItemData": {},
+                        "timestampEpoch": 1732786800000
                       }
                     }
                   }
@@ -66751,22 +66739,24 @@
                   "summary": "Create a telephony (callback) task",
                   "value": {
                     "origin": {
-                      "id": "+18000000000",
-                      "name": null
+                      "address": "+18000000000",
+                      "name": null,
+                      "type": "businessAddress"
                     },
                     "destination": {
-                      "id": "+19780000000",
-                      "type": "dialNumber"
+                      "address": "+19780000000",
+                      "type": "phoneNumber"
                     },
-                    "channelType": "telephony",
-                    "channelParams": {
-                      "type": "telephony",
-                      "entryPointId": "aef6455f-ccd6-4261-bb00-e80f845c01b0",
-                      "outboundType": "CALLBACK",
-                      "callback": {
-                        "type": "immediate",
-                        "origin": "web",
-                        "number": "+19780000000"
+                    "channelProperties": {
+                      "channelType": "telephony",
+                      "taskParams": {
+                        "type": "CALLBACK",
+                        "entryPointId": "aef6455f-ccd6-4261-bb00-e80f845c01b0",
+                        "callback": {
+                          "type": "immediate",
+                          "origin": "web",
+                          "number": "+19780000000"
+                        }
                       }
                     }
                   }
@@ -66775,21 +66765,26 @@
                   "summary": "Create a customMessaging task (text only)",
                   "value": {
                     "origin": {
-                      "id": "customer@example.com",
-                      "name": "Customer Name"
+                      "address": "customer@example.com",
+                      "name": "Customer Name",
+                      "type": "customerAddress"
                     },
                     "destination": {
-                      "id": "support@channel.biz",
+                      "address": "support@channel.biz",
                       "type": "businessAddress"
                     },
-                    "channelType": "customMessaging",
-                    "channel": "my-custom-channel",
-                    "channelParams": {
-                      "type": "text",
+                    "globalVariables": {
+                      "Account": "66776677"
+                    },
+                    "channelProperties": {
+                      "channelType": "customMessaging",
+                      "channel": "my-custom-channel",
                       "message": {
+                        "type": "text",
+                        "direction": "inbound",
                         "aliasId": "123e4567-e89b-12d3-a456-426614174000",
                         "text": "Hello, I need help with my order.",
-                        "timestamp": 1732786800000
+                        "timestampEpoch": 1732786800000
                       }
                     }
                   }
@@ -66798,28 +66793,33 @@
                   "summary": "Create a customMessaging task (text with attachments)",
                   "value": {
                     "origin": {
-                      "id": "customer@example.com",
-                      "name": "Customer Name"
+                      "address": "customer@example.com",
+                      "name": "Customer Name",
+                      "type": "customerAddress"
                     },
                     "destination": {
-                      "id": "support@channel.biz",
+                      "address": "support@channel.biz",
                       "type": "businessAddress"
                     },
-                    "channelType": "customMessaging",
-                    "channel": "my-custom-channel",
-                    "channelParams": {
-                      "type": "text-with-attachments",
+                    "globalVariables": {
+                      "Account": "66776677"
+                    },
+                    "channelProperties": {
+                      "channelType": "customMessaging",
+                      "channel": "my-custom-channel",
                       "message": {
+                        "type": "text-with-attachments",
+                        "direction": "inbound",
                         "aliasId": "123e4567-e89b-12d3-a456-426614174001",
                         "text": "Please see the attached screenshot.",
                         "attachments": [
                           {
+                            "url": "https://cdn.example.com/files/screenshot.png",
                             "fileName": "screenshot.png",
-                            "mimeType": "image/png",
-                            "fileUrl": "https://cdn.example.com/files/screenshot.png"
+                            "mimeType": "image/png"
                           }
                         ],
-                        "timestamp": 1732786800000
+                        "timestampEpoch": 1732786800000
                       }
                     }
                   }
@@ -66830,8 +66830,8 @@
           "required": true
         },
         "responses": {
-          "201": {
-            "description": "The new task was successfully requested for creation",
+          "202": {
+            "description": "The new task was accepted for creation",
             "content": {
               "application/json": {
                 "schema": {
@@ -66849,6 +66849,9 @@
           "403": {
             "description": "Forbidden Request"
           },
+          "413": {
+            "description": "Request body exceeds the 900,000-byte UTF-8 size limit"
+          },
           "500": {
             "description": "Internal Server Error"
           },
@@ -66864,19 +66867,9 @@
           "Tasks"
         ],
         "summary": "Append Task Message",
-        "description": "This feature is currently in Beta. Contact your Cisco team if you want access to this feature.\n\nAppends an inbound message to an existing `workItem` or `customMessaging` task. Use this API after the initial task has been created through Create Task. Requires `cjp:task_write` OAuth scope. For partner-initiated inbound message appends, the `cjp:task_write` scope must be present in the partner application's access token.\n\nOn success, returns a `202` response containing the append event identifier as `data.id`. Partners can use this identifier to correlate subsequent webhook delivery for the appended message.",
+        "description": "Appends an inbound Custom Messaging message or updates Work Item metadata for an existing task. Use this API after the initial task has been created through Create Task. Inbound message appends require an access token from a Service App authorized for the customer organization. The token must include the `cjp:task_write` OAuth scope.\n\nOn success, returns a `202` response containing the append event identifier as `data.id`. Partners can use this identifier to correlate subsequent webhook delivery for the appended message.",
         "operationId": "appendTaskMessageV2",
         "parameters": [
-          {
-            "name": "Authorization",
-            "in": "header",
-            "description": "Bearer token used to authorize the request.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "example": "Bearer <AuthToken>"
-          },
           {
             "name": "taskId",
             "in": "path",
@@ -66898,18 +66891,20 @@
               },
               "examples": {
                 "workItem": {
-                  "summary": "Append a workItem message",
+                  "summary": "Update Work Item metadata",
                   "value": {
-                    "mediaType": "workItem",
-                    "channelParams": {
-                      "type": "work-item-form",
+                    "channelProperties": {
+                      "channelType": "workItem",
+                      "channel": "custom-channel-name",
                       "message": {
+                        "type": "work-item-form",
+                        "direction": "inbound",
                         "aliasId": "alias-wi-001",
                         "workItemData": {
                           "name": "customer name",
                           "email": "customer@domain.com"
                         },
-                        "timestamp": 1732786800000
+                        "timestampEpoch": 1732786800000
                       }
                     }
                   }
@@ -66917,13 +66912,15 @@
                 "customMessagingText": {
                   "summary": "Append a customMessaging text message",
                   "value": {
-                    "mediaType": "customMessaging",
-                    "channelParams": {
-                      "type": "text",
+                    "channelProperties": {
+                      "channelType": "customMessaging",
+                      "channel": "custom-channel-name",
                       "message": {
+                        "type": "text",
+                        "direction": "inbound",
                         "aliasId": "123e4567-e89b-12d3-a456-426614174000",
                         "text": "I have additional details to share.",
-                        "timestamp": 1732786800000
+                        "timestampEpoch": 1732786800000
                       }
                     }
                   }
@@ -66931,20 +66928,44 @@
                 "customMessagingWithAttachments": {
                   "summary": "Append a customMessaging message with attachments",
                   "value": {
-                    "mediaType": "customMessaging",
-                    "channelParams": {
-                      "type": "text-with-attachments",
+                    "channelProperties": {
+                      "channelType": "customMessaging",
+                      "channel": "custom-channel-name",
                       "message": {
+                        "type": "text-with-attachments",
+                        "direction": "inbound",
                         "aliasId": "123e4567-e89b-12d3-a456-426614174001",
                         "text": "Please review the attached files.",
                         "attachments": [
                           {
                             "fileName": "details.pdf",
                             "mimeType": "application/pdf",
-                            "fileUrl": "https://cdn.example.com/files/details.pdf"
+                            "url": "https://cdn.example.com/files/details.pdf"
                           }
                         ],
-                        "timestamp": 1732786800000
+                        "timestampEpoch": 1732786800000
+                      }
+                    }
+                  }
+                },
+                "customMessagingAttachmentsOnly": {
+                  "summary": "Append an attachment with empty text and no supplied alias",
+                  "description": "Text is a required string and may be empty when an attachment is provided. The alias and attachment MIME type are optional.",
+                  "value": {
+                    "channelProperties": {
+                      "channelType": "customMessaging",
+                      "channel": "custom-channel-name",
+                      "message": {
+                        "type": "text-with-attachments",
+                        "direction": "inbound",
+                        "text": "",
+                        "attachments": [
+                          {
+                            "fileName": "details.pdf",
+                            "url": "https://cdn.example.com/files/details.pdf"
+                          }
+                        ],
+                        "timestampEpoch": 1732786800000
                       }
                     }
                   }
@@ -103952,21 +103973,19 @@
           {
             "$ref": "#/components/schemas/Telephony"
           }
-        ],
-        "discriminator": {
-          "propertyName": "channelType"
-        }
+        ]
       },
       "Origin": {
         "type": "object",
-        "description": "Origin of the task. For inbound `workItem` and `customMessaging` tasks, this represents the customer. For outbound `telephony` tasks, this may be the agent's information or a configured outbound ANI in the organization. Outbound ANI is applicable to `telephony` only.",
+        "description": "Origin of the task. For inbound `workItem` and `customMessaging` tasks, this represents the customer. For outbound `telephony` tasks, this is a configured outbound ANI in the organization. Outbound ANI is applicable to `telephony` only.",
         "required": [
-          "id"
+          "address",
+          "type"
         ],
         "properties": {
-          "id": {
+          "address": {
             "type": "string",
-            "description": "Identifier of the task originator. For inbound `workItem` and `customMessaging` tasks, this is typically the customer's identifier (e.g., email address). For outbound `telephony` tasks, this may be the agent's identifier or a configured outbound ANI in the organization.",
+            "description": "Identifier of the task originator. For inbound `workItem` and `customMessaging` tasks, this is typically the customer's identifier (e.g., email address). For outbound `telephony` tasks, this is a configured outbound ANI in the organization.",
             "example": "customer@domain.com"
           },
           "name": {
@@ -103974,30 +103993,48 @@
             "nullable": true,
             "description": "Optional human-readable display name for the originator.",
             "example": "Customer Name"
+          },
+          "type": {
+            "type": "string",
+            "description": "Origin address type.",
+            "enum": [
+              "businessAddress",
+              "phoneNumber",
+              "email",
+              "customerAddress"
+            ],
+            "example": "customerAddress"
           }
         }
       },
       "Destination": {
         "type": "object",
-        "description": "Destination for the task. Use `businessAddress` type for `workItem` and `customMessaging` tasks and `dialNumber` type for `telephony` tasks.",
+        "description": "Destination for the task. The `type` must be `businessAddress` for `workItem` and `customMessaging` tasks, or `phoneNumber` for `telephony` tasks.",
         "required": [
-          "id",
+          "address",
           "type"
         ],
         "properties": {
-          "id": {
+          "address": {
             "type": "string",
             "description": "Destination identifier. For `workItem` and `customMessaging` tasks, this is the business address associated with the configured channel entry point. For `telephony` tasks, this is the dial number to call. **Migrating from v1:** Previously the top-level `destination` field (plain string) for telephony.",
             "example": "customer-support@biz.com"
           },
           "type": {
             "type": "string",
-            "description": "Destination type. Use `businessAddress` for `workItem` and `customMessaging` tasks and `dialNumber` for `telephony` tasks.",
+            "description": "Destination address type.",
             "enum": [
               "businessAddress",
-              "dialNumber"
+              "phoneNumber",
+              "email",
+              "customerAddress"
             ],
             "example": "businessAddress"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true,
+            "description": "Optional human-readable display name for the destination."
           }
         }
       },
@@ -104013,7 +104050,7 @@
       },
       "GlobalVariables": {
         "type": "object",
-        "description": "Schema-free data map to pass specific data depending on the outbound type. Values are validated against the global variables configured in the organization. Supports a maximum of 30 tuples. Each tuple can have a key up to 200 bytes and a value up to 1024 bytes. **Migrating from v1:** Previously named `attributes`.",
+        "description": "Schema-free data map to pass specific data depending on the outbound type. Values are validated against the global variables configured in the organization. Supports a maximum of 30 tuples. Each tuple can have a key up to 200 bytes and a value up to 1024 bytes. In the developer portal, use the **Request Body (JSON)** tab to enter or edit `globalVariables` as a JSON object within the complete request body. **Migrating from v1:** Previously named `attributes`.",
         "additionalProperties": {
           "type": "string"
         },
@@ -104022,14 +104059,13 @@
         }
       },
       "WorkItem": {
+        "title": "Work Item",
         "type": "object",
-        "description": "Request body to create an inbound `workItem` task via a configured workItem channel. The `channel` must reference an active configured workItem channel in the organization. `workItemData` within `channelParams` carries the structured form payload — up to 50 entries, with keys up to 100 UTF-8 bytes and values up to 1024 UTF-8 bytes.",
+        "description": "Request body to create an inbound `workItem` task via a configured workItem channel. The `channel` in `channelProperties` must reference an active configured workItem channel in the organization. `workItemData` within `channelProperties.message` carries the structured form payload — up to 50 entries, with keys up to 100 UTF-8 bytes and values up to 1024 UTF-8 bytes.",
         "required": [
           "origin",
           "destination",
-          "channelType",
-          "channel",
-          "channelParams"
+          "channelProperties"
         ],
         "properties": {
           "origin": {
@@ -104037,10 +104073,11 @@
             "type": "object",
             "description": "Origin of the task. For inbound `workItem` tasks, this represents the customer.",
             "required": [
-              "id"
+              "address",
+              "type"
             ],
             "properties": {
-              "id": {
+              "address": {
                 "type": "string",
                 "description": "Customer's identifier, such as an email address.",
                 "example": "customer@domain.com"
@@ -104050,6 +104087,14 @@
                 "nullable": true,
                 "description": "Optional human-readable display name for the customer.",
                 "example": "Customer Name"
+              },
+              "type": {
+                "type": "string",
+                "description": "Must be `customerAddress` for `workItem` tasks.",
+                "enum": [
+                  "customerAddress"
+                ],
+                "example": "customerAddress"
               }
             }
           },
@@ -104058,11 +104103,11 @@
             "type": "object",
             "description": "Destination for the workItem task. The `type` must be `businessAddress`.",
             "required": [
-              "id",
+              "address",
               "type"
             ],
             "properties": {
-              "id": {
+              "address": {
                 "type": "string",
                 "description": "Business address associated with the configured workItem channel entry point.",
                 "example": "customer-support@biz.com"
@@ -104071,13 +104116,57 @@
                 "type": "string",
                 "description": "Must be `businessAddress` for `workItem` tasks.",
                 "enum": [
-                  "businessAddress",
-                  "dialNumber"
+                  "businessAddress"
                 ],
                 "example": "businessAddress"
+              },
+              "name": {
+                "type": "string",
+                "nullable": true,
+                "description": "Optional destination display name."
               }
             }
           },
+          "globalVariables": {
+            "$ref": "#/components/schemas/GlobalVariables"
+          },
+          "channelProperties": {
+            "$ref": "#/components/schemas/WorkItemChannelProperties"
+          }
+        },
+        "example": {
+          "origin": {
+            "address": "customer@domain.com",
+            "name": "Customer Name",
+            "type": "customerAddress"
+          },
+          "destination": {
+            "address": "customer-support@biz.com",
+            "type": "businessAddress"
+          },
+          "channelProperties": {
+            "channelType": "workItem",
+            "channel": "support-form",
+            "message": {
+              "type": "work-item-form",
+              "direction": "inbound",
+              "aliasId": "msg-001",
+              "workItemData": {},
+              "timestampEpoch": 1732786800000
+            }
+          }
+        }
+      },
+      "WorkItemChannelProperties": {
+        "title": "Work Item",
+        "type": "object",
+        "description": "Channel properties for a workItem Create Task request.",
+        "required": [
+          "channelType",
+          "channel",
+          "message"
+        ],
+        "properties": {
           "channelType": {
             "type": "string",
             "enum": [
@@ -104091,46 +104180,19 @@
             "description": "Identifier of the configured workItem channel in the organization. Required for `workItem` requests.",
             "example": "support-form"
           },
-          "flowSettings": {
-            "$ref": "#/components/schemas/FlowSettings"
-          },
-          "globalVariables": {
-            "$ref": "#/components/schemas/GlobalVariables"
-          },
-          "channelParams": {
-            "$ref": "#/components/schemas/WorkItemParams"
-          }
-        },
-        "example": {
-          "origin": {
-            "id": "customer@domain.com",
-            "name": "Customer Name"
-          },
-          "destination": {
-            "id": "customer-support@biz.com",
-            "type": "businessAddress"
-          },
-          "channelType": "workItem",
-          "channel": "support-form",
-          "channelParams": {
-            "type": "work-item-form",
-            "message": {
-              "aliasId": "msg-001",
-              "workItemData": {
-                "name": "customer name",
-                "email": "customer@domain.com"
-              },
-              "timestamp": 1732786800000
-            }
+          "message": {
+            "$ref": "#/components/schemas/WorkItemCreateMessage"
           }
         }
       },
-      "WorkItemParams": {
+      "WorkItemCreateMessage": {
         "type": "object",
-        "description": "Work item channel parameters.",
+        "description": "Work item message payload.",
         "required": [
           "type",
-          "message"
+          "direction",
+          "workItemData",
+          "timestampEpoch"
         ],
         "properties": {
           "type": {
@@ -104138,31 +104200,103 @@
             "enum": [
               "work-item-form"
             ],
-            "description": "Must be `work-item-form` for work item channel parameters.",
+            "description": "Must be `work-item-form` for work item messages.",
             "example": "work-item-form"
           },
-          "message": {
-            "$ref": "#/components/schemas/WorkItemForm"
-          }
-        }
-      },
-      "WorkItemForm": {
-        "type": "object",
-        "description": "Work item message payload.",
-        "required": [
-          "aliasId",
-          "workItemData",
-          "timestamp"
-        ],
-        "properties": {
+          "direction": {
+            "type": "string",
+            "enum": [
+              "inbound"
+            ],
+            "description": "Direction of the message. Must be lowercase `inbound`.",
+            "example": "inbound"
+          },
           "aliasId": {
             "type": "string",
-            "description": "Identifier of the work item message.",
+            "nullable": true,
+            "description": "Optional partner-assigned message identifier. May be a UUID or another string. If omitted, null or empty, the platform generates a message alias.",
             "example": "msg-001"
           },
           "workItemData": {
             "type": "object",
-            "description": "Structured key-value payload for the work item form. Maximum 50 entries; keys up to 100 UTF-8 bytes, values up to 1024 UTF-8 bytes.",
+            "description": "Structured key-value payload for the work item form. In the developer portal, use the **Request Body (JSON)** tab to enter or edit `channelProperties.message.workItemData` as a JSON object within the complete request body. Maximum 50 entries; keys up to 100 UTF-8 bytes, values up to 1024 UTF-8 bytes.",
+            "maxProperties": 50,
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "timestampEpoch": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Unix epoch timestamp in milliseconds representing when the work item was originated.",
+            "example": 1732786800000
+          }
+        }
+      },
+      "WorkItemAppendChannelProperties": {
+        "type": "object",
+        "description": "Channel properties for a Work Item metadata update.",
+        "required": [
+          "channelType",
+          "channel",
+          "message"
+        ],
+        "properties": {
+          "channelType": {
+            "type": "string",
+            "enum": [
+              "workItem"
+            ],
+            "description": "Channel type for this request. Must be `workItem`.",
+            "example": "workItem"
+          },
+          "channel": {
+            "type": "string",
+            "description": "Identifier of the configured workItem channel in the organization. Required for `workItem` requests.",
+            "example": "custom-channel-name"
+          },
+          "message": {
+            "$ref": "#/components/schemas/WorkItemForm"
+          }
+        },
+        "title": "channelProperties"
+      },
+      "WorkItemForm": {
+        "title": "Message",
+        "type": "object",
+        "description": "Work item message payload.",
+        "required": [
+          "type",
+          "direction",
+          "workItemData",
+          "timestampEpoch"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "work-item-form"
+            ],
+            "description": "Message type. Must be `work-item-form`.",
+            "example": "work-item-form"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "inbound"
+            ],
+            "description": "Direction of the message. Must be lowercase `inbound`.",
+            "example": "inbound"
+          },
+          "aliasId": {
+            "type": "string",
+            "nullable": true,
+            "description": "Optional partner-assigned message identifier. May be a UUID or another string. If omitted, null or empty, the platform generates a message alias.",
+            "example": "msg-001"
+          },
+          "workItemData": {
+            "type": "object",
+            "description": "Structured key-value payload for the work item form. In the developer portal, use the **Request Body (JSON)** tab to enter or edit `channelProperties.message.workItemData` as a JSON object within the complete request body. Maximum 50 entries; keys up to 100 UTF-8 bytes, values up to 1024 UTF-8 bytes. For updates, include at least one field defined in the Work Item asset schema and send only changed fields. Unchanged required fields need not be repeated; an included required field must have a nonempty string value.",
             "maxProperties": 50,
             "additionalProperties": {
               "type": "string"
@@ -104172,7 +104306,7 @@
               "email": "customer@domain.com"
             }
           },
-          "timestamp": {
+          "timestampEpoch": {
             "type": "integer",
             "format": "int64",
             "description": "Unix epoch timestamp in milliseconds representing when the work item was originated.",
@@ -104181,14 +104315,13 @@
         }
       },
       "CustomMessaging": {
+        "title": "Custom Messaging",
         "type": "object",
-        "description": "Request body to create an inbound `customMessaging` task via a configured custom messaging channel. The `channel` must reference an active configured custom messaging channel in the organization. Requires the `wxcc_digital_byoc` feature flag enabled for the organization — returns `403` if not enabled. Only one message (text or text with attachments) is allowed per task creation request.",
+        "description": "Request body to create an inbound `customMessaging` task via a configured custom messaging channel. The `channel` in `channelProperties` must reference an active configured custom messaging channel in the organization. Requires the `wxcc_digital_byoc` feature flag enabled for the organization — returns `403` if not enabled. Only one message (text or text with attachments) is allowed per task creation request.",
         "required": [
           "origin",
           "destination",
-          "channelType",
-          "channel",
-          "channelParams"
+          "channelProperties"
         ],
         "properties": {
           "origin": {
@@ -104196,10 +104329,11 @@
             "type": "object",
             "description": "Origin of the task. For inbound `customMessaging` tasks, this represents the customer.",
             "required": [
-              "id"
+              "address",
+              "type"
             ],
             "properties": {
-              "id": {
+              "address": {
                 "type": "string",
                 "description": "Customer's identifier, such as an email address or user ID.",
                 "example": "customer@example.com"
@@ -104209,11 +104343,20 @@
                 "nullable": true,
                 "description": "Optional human-readable display name for the customer.",
                 "example": "Customer Name"
+              },
+              "type": {
+                "type": "string",
+                "description": "Must be `customerAddress` for `customMessaging` tasks.",
+                "enum": [
+                  "customerAddress"
+                ],
+                "example": "customerAddress"
               }
             },
             "example": {
-              "id": "customer@example.com",
-              "name": "Customer Name"
+              "address": "customer@example.com",
+              "name": "Customer Name",
+              "type": "customerAddress"
             }
           },
           "destination": {
@@ -104221,11 +104364,11 @@
             "type": "object",
             "description": "Destination for the customMessaging task. The `type` must be `businessAddress`.",
             "required": [
-              "id",
+              "address",
               "type"
             ],
             "properties": {
-              "id": {
+              "address": {
                 "type": "string",
                 "description": "Business address associated with the configured custom messaging channel entry point.",
                 "example": "support@channel.biz"
@@ -104237,13 +104380,58 @@
                   "businessAddress"
                 ],
                 "example": "businessAddress"
+              },
+              "name": {
+                "type": "string",
+                "nullable": true,
+                "description": "Optional destination display name."
               }
             },
             "example": {
-              "id": "support@channel.biz",
+              "address": "support@channel.biz",
               "type": "businessAddress"
             }
           },
+          "globalVariables": {
+            "$ref": "#/components/schemas/GlobalVariables"
+          },
+          "channelProperties": {
+            "$ref": "#/components/schemas/CustomMessagingChannelProperties"
+          }
+        },
+        "example": {
+          "origin": {
+            "address": "customer@example.com",
+            "name": "Customer Name",
+            "type": "customerAddress"
+          },
+          "destination": {
+            "address": "support@channel.biz",
+            "type": "businessAddress"
+          },
+          "channelProperties": {
+            "channelType": "customMessaging",
+            "channel": "my-custom-channel",
+            "message": {
+              "type": "text",
+              "direction": "inbound",
+              "aliasId": "123e4567-e89b-12d3-a456-426614174000",
+              "text": "Hello, I need help with my order.",
+              "timestampEpoch": 1732786800000
+            }
+          }
+        }
+      },
+      "CustomMessagingChannelProperties": {
+        "title": "Custom Messaging",
+        "type": "object",
+        "description": "Channel properties for a customMessaging Create Task request.",
+        "required": [
+          "channelType",
+          "channel",
+          "message"
+        ],
+        "properties": {
           "channelType": {
             "type": "string",
             "enum": [
@@ -104257,93 +104445,59 @@
             "description": "Identifier of the configured custom messaging channel in the organization. Required for `customMessaging` requests.",
             "example": "my-custom-channel"
           },
-          "flowSettings": {
-            "$ref": "#/components/schemas/FlowSettings"
-          },
-          "globalVariables": {
-            "$ref": "#/components/schemas/GlobalVariables"
-          },
-          "channelParams": {
-            "$ref": "#/components/schemas/CustomMessagingParams"
-          }
-        },
-        "example": {
-          "origin": {
-            "id": "customer@example.com",
-            "name": "Customer Name"
-          },
-          "destination": {
-            "id": "support@channel.biz",
-            "type": "businessAddress"
-          },
-          "channelType": "customMessaging",
-          "channel": "my-custom-channel",
-          "channelParams": {
-            "type": "text",
-            "message": {
-              "aliasId": "123e4567-e89b-12d3-a456-426614174000",
-              "text": "Hello, I need help with my order.",
-              "timestamp": 1732786800000
-            }
+          "message": {
+            "$ref": "#/components/schemas/CustomMessagingMessage"
           }
         }
       },
-      "CustomMessagingParams": {
+      "CustomMessagingMessage": {
+        "description": "Custom messaging message payload. The `type` field is a discriminator that determines the shape of the message. Use `text` for a plain text message, or `text-with-attachments` for a message with one or more file attachments.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/CustomMessagingCreateTextMessage"
+          },
+          {
+            "$ref": "#/components/schemas/CustomMessagingCreateAttachmentMessage"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "text": "#/components/schemas/CustomMessagingCreateTextMessage",
+            "text-with-attachments": "#/components/schemas/CustomMessagingCreateAttachmentMessage"
+          }
+        }
+      },
+      "CustomMessagingCreateTextMessage": {
+        "title": "Text",
         "type": "object",
-        "description": "Custom messaging channel parameters. The `type` field is a discriminator that determines the shape of `message`. Use `text` for a plain text message, or `text-with-attachments` for a message with one or more file attachments.",
+        "description": "Text-only message payload for `customMessaging` tasks. Used when `message.type` is `text`. The `attachments` field is not supported for this type.",
         "required": [
           "type",
-          "message"
+          "direction",
+          "text",
+          "timestampEpoch"
         ],
         "properties": {
           "type": {
             "type": "string",
             "enum": [
-              "text",
-              "text-with-attachments"
+              "text"
             ],
-            "description": "Discriminator for the custom messaging type. Must be `text` when the message contains only text, or `text-with-attachments` when the message includes file attachments. The value must match the shape of the `message` field — sending `attachments` with `type: \"text\"` or omitting `attachments` with `type: \"text-with-attachments\"` returns a `400`.",
-            "example": "text-with-attachments"
+            "description": "Discriminator for a plain text custom messaging request.",
+            "example": "text"
           },
-          "message": {
-            "description": "The message payload. Must match the shape indicated by `type`: a `TextMessage` when `type` is `text`, or a `TextWithAttachment` when `type` is `text-with-attachments`.",
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/TextMessage"
-              },
-              {
-                "$ref": "#/components/schemas/TextWithAttachment"
-              }
+          "direction": {
+            "type": "string",
+            "enum": [
+              "inbound"
             ],
-            "example": {
-              "aliasId": "123e4567-e89b-12d3-a456-426614174000",
-              "text": "Hello, I need help with my order.",
-              "timestamp": 1732786800000
-            }
-          }
-        },
-        "example": {
-          "type": "text",
-          "message": {
-            "aliasId": "123e4567-e89b-12d3-a456-426614174000",
-            "text": "Hello, I need help with my order.",
-            "timestamp": 1732786800000
-          }
-        }
-      },
-      "TextMessage": {
-        "type": "object",
-        "additionalProperties": false,
-        "description": "Text-only message payload for `customMessaging` tasks. Used when `channelParams.type` is `text`. The `attachments` field is not supported for this type — sending `attachments` returns a `400`.",
-        "required": [
-          "aliasId",
-          "text",
-          "timestamp"
-        ],
-        "properties": {
+            "description": "Direction of the initial message. Must be lowercase `inbound`.",
+            "example": "inbound"
+          },
           "aliasId": {
             "type": "string",
-            "description": "Partner-assigned unique identifier for this message. A UUID is strongly recommended — a valid UUID `aliasId` is reused as the event ID, enabling idempotent retries.",
+            "description": "Optional partner-assigned unique identifier for this message. A UUID is strongly recommended — a valid UUID `aliasId` is reused as the event ID, enabling idempotent retries.",
             "example": "123e4567-e89b-12d3-a456-426614174000"
           },
           "text": {
@@ -104352,31 +104506,289 @@
             "maxLength": 20000,
             "example": "Hello, I need help with my order."
           },
-          "timestamp": {
+          "timestampEpoch": {
             "type": "integer",
             "format": "int64",
-            "description": "Unix epoch timestamp representing when the message was originated. Accepts milliseconds (preferred) or seconds — values below 10,000,000,000 are treated as seconds and auto-converted to milliseconds.",
+            "description": "Unix epoch timestamp in milliseconds representing when the message was originated.",
+            "example": 1732786800000
+          }
+        }
+      },
+      "CustomMessagingCreateAttachmentMessage": {
+        "title": "Text with attachments",
+        "type": "object",
+        "description": "Message payload containing a required `text` field and an `attachments` array for `customMessaging` tasks. Used when `message.type` is `text-with-attachments`. Either `text` must be non-empty or at least one item in `attachments` must be provided.",
+        "required": [
+          "type",
+          "direction",
+          "text",
+          "attachments",
+          "timestampEpoch"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "text-with-attachments"
+            ],
+            "description": "Discriminator for a custom messaging request containing text and attachments.",
+            "example": "text-with-attachments"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "inbound"
+            ],
+            "description": "Direction of the initial message. Must be lowercase `inbound`.",
+            "example": "inbound"
+          },
+          "aliasId": {
+            "type": "string",
+            "description": "Optional partner-assigned unique identifier for this message. A UUID is strongly recommended — a valid UUID `aliasId` is reused as the event ID, enabling idempotent retries.",
+            "example": "123e4567-e89b-12d3-a456-426614174001"
+          },
+          "text": {
+            "type": "string",
+            "description": "Message text content. Must be present; may be empty when at least one attachment is provided. Maximum 20,000 characters.",
+            "maxLength": 20000,
+            "example": "Please see the attached screenshot."
+          },
+          "attachments": {
+            "type": "array",
+            "description": "List of file attachments. Maximum 5 items. Must always be present; can be `[]` when `text` is non-empty, but must contain at least one item when `text` is empty.",
+            "maxItems": 5,
+            "items": {
+              "$ref": "#/components/schemas/CustomMessagingCreateAttachment"
+            }
+          },
+          "timestampEpoch": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Unix epoch timestamp in milliseconds representing when the message was originated.",
+            "example": 1732786800000
+          }
+        }
+      },
+      "CustomMessagingCreateAttachment": {
+        "type": "object",
+        "description": "File attachment for a `customMessaging` message.",
+        "required": [
+          "url",
+          "fileName"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "HTTPS URL of the file, accessible to Webex Contact Center for retrieval. Must use HTTPS. Maximum 2,000 characters. Note: per-file size limits and allowed MIME types are configured per channel in Control Hub — violations are not returned as API errors but surface asynchronously as `task:failed` webhook events.",
+            "maxLength": 2000,
+            "example": "https://cdn.example.com/files/screenshot.png"
+          },
+          "fileName": {
+            "type": "string",
+            "description": "Name of the file, including its extension.",
+            "example": "screenshot.png"
+          },
+          "mimeType": {
+            "type": "string",
+            "description": "Optional MIME type of the file in `type/subtype` format (e.g. `image/png`, `application/pdf`). If omitted, it is detected during message processing.",
+            "example": "image/png"
+          }
+        }
+      },
+      "CustomMessagingAppendChannelProperties": {
+        "type": "object",
+        "description": "Custom Messaging channel properties. Use `message.type` to select `text` or `text-with-attachments`. The channel type and channel must match those used to create the task. The compact UTF-8 channelProperties object must not exceed 900,000 bytes. Configured channel messaging policies also apply.",
+        "required": [
+          "channelType",
+          "channel",
+          "message"
+        ],
+        "properties": {
+          "channelType": {
+            "type": "string",
+            "enum": [
+              "customMessaging"
+            ],
+            "description": "Channel type for this request. Must be `customMessaging`.",
+            "example": "customMessaging"
+          },
+          "channel": {
+            "type": "string",
+            "description": "Identifier of the configured custom messaging channel in the organization. Required for `customMessaging` requests.",
+            "example": "custom-channel-name"
+          },
+          "message": {
+            "title": "Message",
+            "description": "Custom Messaging message payload. The `type` field selects `text` or `text-with-attachments`.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TextMessage"
+              },
+              {
+                "$ref": "#/components/schemas/TextWithAttachment"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "text": "#/components/schemas/TextMessage",
+                "text-with-attachments": "#/components/schemas/TextWithAttachment"
+              }
+            }
+          }
+        },
+        "example": {
+          "channelType": "customMessaging",
+          "channel": "custom-channel-name",
+          "message": {
+            "type": "text",
+            "direction": "inbound",
+            "aliasId": "123e4567-e89b-12d3-a456-426614174000",
+            "text": "Hello, I need help with my order.",
+            "timestampEpoch": 1732786800000
+          }
+        },
+        "title": "channelProperties"
+      },
+      "CustomMessagingTextParams": {
+        "title": "Text",
+        "type": "object",
+        "required": [
+          "channelType",
+          "channel",
+          "message"
+        ],
+        "properties": {
+          "channelType": {
+            "type": "string",
+            "enum": [
+              "customMessaging"
+            ],
+            "description": "Channel type for this request. Must be `customMessaging`.",
+            "example": "customMessaging"
+          },
+          "channel": {
+            "type": "string",
+            "description": "Identifier of the configured custom messaging channel in the organization. Required for `customMessaging` requests.",
+            "example": "custom-channel-name"
+          },
+          "message": {
+            "$ref": "#/components/schemas/TextMessage"
+          }
+        }
+      },
+      "CustomMessagingAttachmentParams": {
+        "title": "Text with attachments",
+        "type": "object",
+        "required": [
+          "channelType",
+          "channel",
+          "message"
+        ],
+        "properties": {
+          "channelType": {
+            "type": "string",
+            "enum": [
+              "customMessaging"
+            ],
+            "description": "Channel type for this request. Must be `customMessaging`.",
+            "example": "customMessaging"
+          },
+          "channel": {
+            "type": "string",
+            "description": "Identifier of the configured custom messaging channel in the organization. Required for `customMessaging` requests.",
+            "example": "custom-channel-name"
+          },
+          "message": {
+            "$ref": "#/components/schemas/TextWithAttachment"
+          }
+        }
+      },
+      "TextMessage": {
+        "title": "Text",
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Text-only message payload for `customMessaging` tasks. Used when `message.type` is `text`. The attachments field is not supported for this type.",
+        "required": [
+          "type",
+          "direction",
+          "text",
+          "timestampEpoch"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "text"
+            ],
+            "description": "Message type. Must be `text`.",
+            "example": "text"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "inbound"
+            ],
+            "description": "Direction of the message. Must be lowercase `inbound`.",
+            "example": "inbound"
+          },
+          "aliasId": {
+            "type": "string",
+            "nullable": true,
+            "description": "Optional partner-assigned message identifier. May be a UUID or another string. If omitted, null or empty, the platform generates a message alias.",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
+          },
+          "text": {
+            "type": "string",
+            "description": "Message text content. Must contain non-whitespace characters. Maximum 20,000 characters.",
+            "maxLength": 20000,
+            "example": "Hello, I need help with my order."
+          },
+          "timestampEpoch": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Unix epoch timestamp in milliseconds representing when the message was originated.",
             "example": 1732786800000
           }
         }
       },
       "TextWithAttachment": {
+        "title": "Text with attachments",
         "type": "object",
-        "description": "Message payload with optional text and one or more file attachments for `customMessaging` tasks. Used when `channelParams.type` is `text-with-attachments`. Either `text` must be non-empty or at least one item in `attachments` must be provided.",
+        "description": "Message payload for `customMessaging` tasks when `message.type` is `text-with-attachments`. Either text must contain non-whitespace characters or at least one attachment must be provided.",
         "required": [
-          "aliasId",
+          "type",
+          "direction",
+          "text",
           "attachments",
-          "timestamp"
+          "timestampEpoch"
         ],
         "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "text-with-attachments"
+            ],
+            "description": "Message type. Must be `text-with-attachments`.",
+            "example": "text-with-attachments"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "inbound"
+            ],
+            "description": "Direction of the message. Must be lowercase `inbound`.",
+            "example": "inbound"
+          },
           "aliasId": {
             "type": "string",
-            "description": "Partner-assigned unique identifier for this message. A UUID is strongly recommended — a valid UUID `aliasId` is reused as the event ID, enabling idempotent retries.",
+            "nullable": true,
+            "description": "Optional partner-assigned message identifier. May be a UUID or another string. If omitted, null or empty, the platform generates a message alias.",
             "example": "123e4567-e89b-12d3-a456-426614174001"
           },
           "text": {
             "type": "string",
-            "description": "Optional message text content. Required when `attachments` is empty. Maximum 20,000 characters.",
+            "description": "The `text` field must be present as a string. For an attachment-only message, use the **Request Body (JSON)** tab to set `text` to `\"\"` and include at least one attachment. When `attachments` is `[]`, provide text containing non-whitespace characters. Maximum 20,000 characters.",
             "maxLength": 20000,
             "example": "Please see the attached screenshot."
           },
@@ -104391,14 +104803,14 @@
               {
                 "fileName": "screenshot.png",
                 "mimeType": "image/png",
-                "fileUrl": "https://example.com/files/screenshot.png"
+                "url": "https://example.com/files/screenshot.png"
               }
             ]
           },
-          "timestamp": {
+          "timestampEpoch": {
             "type": "integer",
             "format": "int64",
-            "description": "Unix epoch timestamp representing when the message was originated. Accepts milliseconds (preferred) or seconds — values below 10,000,000,000 are treated as seconds and auto-converted to milliseconds.",
+            "description": "Unix epoch timestamp in milliseconds representing when the message was originated.",
             "example": 1732786800000
           }
         }
@@ -104408,8 +104820,7 @@
         "description": "File attachment for a `customMessaging` message.",
         "required": [
           "fileName",
-          "mimeType",
-          "fileUrl"
+          "url"
         ],
         "properties": {
           "fileName": {
@@ -104419,73 +104830,128 @@
           },
           "mimeType": {
             "type": "string",
-            "description": "MIME type of the file in `type/subtype` format (e.g. `image/png`, `application/pdf`).",
+            "nullable": true,
+            "description": "Optional MIME type of the file in `type/subtype` format (e.g. `image/png`, `application/pdf`).",
             "example": "image/png"
           },
-          "fileUrl": {
+          "url": {
             "type": "string",
-            "description": "HTTPS URL of the file, accessible to Webex Contact Center for retrieval. Must use HTTPS. Maximum 2,000 characters. Note: per-file size limits and allowed MIME types are configured per channel in Control Hub — violations are not returned as API errors but surface asynchronously as `task:failed` webhook events.",
+            "description": "HTTPS URL of the file, accessible to Webex Contact Center for retrieval. Must use HTTPS. Maximum 2,000 characters. Note: per-file size limits and allowed MIME types are configured per channel in Control Hub — violations are not returned as API errors but surface asynchronously as `task-message:append-failed` webhook events.",
             "maxLength": 2000,
             "example": "https://cdn.example.com/files/screenshot.png"
           }
         }
       },
       "Telephony": {
+        "title": "Telephony",
         "type": "object",
-        "description": "Request body to create an outbound `telephony` task routed through a configured entry point. `entryPointId` is required. When `callback` is provided, its `type` must be `immediate` and `origin` must be `web`.\n\n**Migrating from v1:** The following fields have been renamed or restructured — `entryPointId` → `channelParams.entryPointId`; `destination` (string) → `destination.id`; `origin` (string) → `origin.id`; `attributes` → `globalVariables`; `customAttributes` (SIP headers) → `channelParams.sipHeaders`; `mediaType` → `channelType`; `callback.callbackOrigin` → `channelParams.callback.origin`; `callback.callbackType` → `channelParams.callback.type`.",
+        "description": "Request body to create an outbound `telephony` task routed through a configured entry point. `entryPointId` is required. When `callback` is provided, its `type` must be `immediate` and `origin` must be `web`.\n\n**Migrating from v1:** The following fields have been renamed or restructured — `entryPointId` → `channelProperties.taskParams.entryPointId`; `destination` (string) → `destination.address`; `origin` (string) → `origin.address`; `attributes` → `globalVariables`; `customAttributes` (SIP headers) → `channelProperties.taskParams.sipHeaders`; `mediaType` → `channelProperties.channelType`; `callback.callbackOrigin` → `channelProperties.taskParams.callback.origin`; `callback.callbackType` → `channelProperties.taskParams.callback.type`.",
         "required": [
-          "origin",
           "destination",
-          "channelType",
-          "channelParams"
+          "channelProperties"
         ],
         "properties": {
           "origin": {
             "title": "Origin",
             "type": "object",
-            "description": "Origin of the outbound telephony task. May be the agent's information or a configured outbound ANI in the organization.",
+            "description": "Optional origin of the outbound telephony task. When supplied, `address` is a configured outbound ANI in the organization; when omitted, Routing uses the agent's default outbound ANI.",
             "required": [
-              "id"
+              "address",
+              "type"
             ],
             "properties": {
-              "id": {
+              "address": {
                 "type": "string",
-                "description": "Outbound ANI or agent identifier used for the telephony call.",
+                "description": "Configured outbound ANI used for the telephony call.",
                 "example": "+18000000000"
               },
               "name": {
                 "type": "string",
                 "nullable": true,
-                "description": "Optional display name. May be omitted or null for telephony tasks.",
-                "example": null
+                "description": "Optional display name. May be omitted or null for telephony tasks."
+              },
+              "type": {
+                "type": "string",
+                "description": "Origin address type for the supplied outbound ANI. Must be `businessAddress`.",
+                "enum": [
+                  "businessAddress"
+                ],
+                "example": "businessAddress"
               }
             }
           },
           "destination": {
             "title": "Destination",
             "type": "object",
-            "description": "Destination for the telephony task. The `type` must be `dialNumber`.",
+            "description": "Destination for the telephony task. The `type` must be `phoneNumber`.",
             "required": [
-              "id",
+              "address",
               "type"
             ],
             "properties": {
-              "id": {
+              "address": {
                 "type": "string",
                 "description": "The dial number to call. **Migrating from v1:** Previously the top-level `destination` field (plain string).",
                 "example": "+19780000000"
               },
               "type": {
                 "type": "string",
-                "description": "Must be `dialNumber` for `telephony` tasks.",
+                "description": "Must be `phoneNumber` for `telephony` tasks.",
                 "enum": [
-                  "businessAddress",
-                  "dialNumber"
+                  "phoneNumber"
                 ],
-                "example": "dialNumber"
+                "example": "phoneNumber"
+              },
+              "name": {
+                "type": "string",
+                "nullable": true,
+                "description": "Optional destination display name."
               }
             }
           },
+          "flowSettings": {
+            "$ref": "#/components/schemas/FlowSettings"
+          },
+          "globalVariables": {
+            "$ref": "#/components/schemas/GlobalVariables"
+          },
+          "channelProperties": {
+            "$ref": "#/components/schemas/VoiceChannelProperties"
+          }
+        },
+        "example": {
+          "origin": {
+            "address": "+18000000000",
+            "name": null,
+            "type": "businessAddress"
+          },
+          "destination": {
+            "address": "+19780000000",
+            "type": "phoneNumber"
+          },
+          "channelProperties": {
+            "channelType": "telephony",
+            "taskParams": {
+              "type": "CALLBACK",
+              "entryPointId": "aef6455f-ccd6-4261-bb00-e80f845c01b0",
+              "callback": {
+                "type": "immediate",
+                "origin": "web",
+                "number": "+19780000000"
+              }
+            }
+          }
+        }
+      },
+      "VoiceChannelProperties": {
+        "title": "Telephony",
+        "type": "object",
+        "description": "Channel properties for a telephony Create Task request. Voice uses typed `taskParams` and does not include `message`.",
+        "required": [
+          "channelType",
+          "taskParams"
+        ],
+        "properties": {
           "channelType": {
             "type": "string",
             "enum": [
@@ -104494,97 +104960,8 @@
             "description": "Discriminator field. Must be `telephony` for voice task creation. **Migrating from v1:** Previously named `mediaType`.",
             "example": "telephony"
           },
-          "channel": {
-            "type": "string",
-            "nullable": true,
-            "description": "Not applicable for telephony tasks. May be omitted or set to `null`.",
-            "example": null
-          },
-          "flowSettings": {
-            "$ref": "#/components/schemas/FlowSettings"
-          },
-          "globalVariables": {
-            "$ref": "#/components/schemas/GlobalVariables"
-          },
-          "channelParams": {
-            "$ref": "#/components/schemas/TelephonyParams"
-          }
-        },
-        "example": {
-          "origin": {
-            "id": "+18000000000",
-            "name": null
-          },
-          "destination": {
-            "id": "+19780000000",
-            "type": "dialNumber"
-          },
-          "channelType": "telephony",
-          "channelParams": {
-            "type": "telephony",
-            "entryPointId": "aef6455f-ccd6-4261-bb00-e80f845c01b0",
-            "outboundType": "CALLBACK",
-            "callback": {
-              "type": "immediate",
-              "origin": "web",
-              "number": "+19780000000"
-            }
-          }
-        }
-      },
-      "TelephonyParams": {
-        "type": "object",
-        "description": "Telephony channel parameters.",
-        "required": [
-          "type",
-          "entryPointId",
-          "outboundType"
-        ],
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "telephony"
-            ],
-            "description": "Must be `telephony` for telephony channel parameters.",
-            "example": "telephony"
-          },
-          "entryPointId": {
-            "type": "string",
-            "description": "UUID of the entry point for the task. For `CALLBACK` and `OUTDIAL`, this must be an outbound entry point. For `EXECUTE_FLOW`, this must be an inbound entry point mapped to the flow to be triggered. **Migrating from v1:** Previously a top-level field, now nested under `channelParams`.",
-            "example": "aef6455f-ccd6-4261-bb00-e80f845c01b0"
-          },
-          "outboundType": {
-            "type": "string",
-            "description": "The outbound type for the task. Use `OUTDIAL` when the agent needs to make an outbound call to the customer. Use `CALLBACK` when scheduling a callback — `callback` field is required. Use `EXECUTE_FLOW` to trigger a predefined flow through an inbound entry point. Use `RECORD_GREETING` to record a personalized agent greeting.",
-            "enum": [
-              "CALLBACK",
-              "OUTDIAL",
-              "EXECUTE_FLOW",
-              "RECORD_GREETING"
-            ],
-            "example": "CALLBACK"
-          },
-          "callback": {
-            "type": "object",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/CallbackParams"
-              }
-            ],
-            "nullable": true,
-            "description": "Required when `outboundType` is `CALLBACK`. Must be omitted or `null` for `OUTDIAL`, `EXECUTE_FLOW`, and `RECORD_GREETING`. When provided, `type` must be `immediate` and `origin` must be `web`. **Migrating from v1:** Previously a top-level `callback` object with fields `callbackType` and `callbackOrigin`; now nested under `channelParams`."
-          },
-          "sipHeaders": {
-            "type": "object",
-            "nullable": true,
-            "description": "Optional map of SIP headers forwarded to the telephony infrastructure for the call. Supports up to 20 headers (selected alphabetically if more than 20 are provided). Each key is converted to lowercase with hyphens retained. The payload is restricted to 1100 bytes to comply with RFC 3261 (UDP). Header values are not logged to ensure PII protection. **Migrating from v1:** Previously named `customAttributes`.",
-            "additionalProperties": {
-              "type": "string"
-            },
-            "example": {
-              "X-Correlation-Id": "12345"
-            }
+          "taskParams": {
+            "$ref": "#/components/schemas/VoiceTaskParams"
           }
         }
       },
@@ -104629,14 +105006,7 @@
           {
             "$ref": "#/components/schemas/CustomMessageAppendTaskRequest"
           }
-        ],
-        "discriminator": {
-          "propertyName": "mediaType",
-          "mapping": {
-            "workItem": "#/components/schemas/WorkItemAppendTaskRequest",
-            "customMessaging": "#/components/schemas/CustomMessageAppendTaskRequest"
-          }
-        }
+        ]
       },
       "TaskMessageResponse": {
         "description": "Response body after successfully requesting a task message append.",
@@ -104679,7 +105049,7 @@
               "id": {
                 "type": "string",
                 "format": "uuid",
-                "description": "Append event identifier for the message. If `aliasId` is a valid UUID, the platform reuses it as the event identifier; otherwise a UUID is generated. Use this ID to correlate downstream webhook delivery for the appended message.",
+                "description": "Append event identifier for the message. If `aliasId` in the Append Task Message request is a valid UUID, the platform reuses it as the event identifier; otherwise a UUID is generated. Use this ID to correlate downstream webhook delivery for the appended message.",
                 "example": "123e4567-e89b-12d3-a456-426614174000"
               }
             }
@@ -104687,46 +105057,243 @@
         }
       },
       "WorkItemAppendTaskRequest": {
-        "title": "WorkItem",
+        "title": "Work Item",
         "type": "object",
         "description": "Request body to append an inbound `workItem` message to an existing task.",
         "required": [
-          "mediaType",
-          "channelParams"
+          "channelProperties"
         ],
         "properties": {
-          "mediaType": {
-            "type": "string",
-            "enum": [
-              "workItem"
-            ],
-            "description": "Media type for this request. Must be `workItem`.",
-            "example": "workItem"
-          },
-          "channelParams": {
-            "$ref": "#/components/schemas/WorkItemParams"
+          "channelProperties": {
+            "$ref": "#/components/schemas/WorkItemAppendChannelProperties"
           }
         }
       },
       "CustomMessageAppendTaskRequest": {
-        "title": "CustomMessaging",
+        "title": "Custom Messaging",
         "type": "object",
-        "description": "Request body to append an inbound `customMessaging` message to an existing task. Custom Messaging must be enabled for the organization. The API returns `403` if the capability is unavailable.",
+        "description": "Request body to append an inbound `customMessaging` message to an existing task.",
         "required": [
-          "mediaType",
-          "channelParams"
+          "channelProperties"
         ],
         "properties": {
-          "mediaType": {
+          "channelProperties": {
+            "$ref": "#/components/schemas/CustomMessagingAppendChannelProperties"
+          }
+        }
+      },
+      "VoiceTaskParams": {
+        "description": "Telephony channel parameters.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/OutdialTaskParams"
+          },
+          {
+            "$ref": "#/components/schemas/CampaignTaskParams"
+          },
+          {
+            "$ref": "#/components/schemas/CallbackTaskParams"
+          },
+          {
+            "$ref": "#/components/schemas/ExecuteFlowTaskParams"
+          },
+          {
+            "$ref": "#/components/schemas/RecordGreetingTaskParams"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "OUTDIAL": "#/components/schemas/OutdialTaskParams",
+            "CAMPAIGN": "#/components/schemas/CampaignTaskParams",
+            "CALLBACK": "#/components/schemas/CallbackTaskParams",
+            "EXECUTE_FLOW": "#/components/schemas/ExecuteFlowTaskParams",
+            "RECORD_GREETING": "#/components/schemas/RecordGreetingTaskParams"
+          }
+        }
+      },
+      "OutdialTaskParams": {
+        "title": "OUTDIAL",
+        "type": "object",
+        "description": "Parameters for a `OUTDIAL` telephony task.",
+        "required": [
+          "type",
+          "entryPointId"
+        ],
+        "properties": {
+          "type": {
             "type": "string",
             "enum": [
-              "customMessaging"
+              "OUTDIAL"
             ],
-            "description": "Media type for this request. Must be `customMessaging`.",
-            "example": "customMessaging"
+            "description": "Use `OUTDIAL` when the agent needs to make an outbound call to the customer.",
+            "example": "OUTDIAL"
           },
-          "channelParams": {
-            "$ref": "#/components/schemas/CustomMessagingParams"
+          "entryPointId": {
+            "type": "string",
+            "description": "UUID of the entry point for the task. For `CALLBACK` and `OUTDIAL`, this must be an outbound entry point. For `EXECUTE_FLOW`, this must be an inbound entry point mapped to the flow to be triggered. **Migrating from v1:** Previously a top-level field, now nested under `channelProperties.taskParams`.",
+            "example": "aef6455f-ccd6-4261-bb00-e80f845c01b0"
+          },
+          "sipHeaders": {
+            "type": "object",
+            "nullable": true,
+            "description": "Optional map of SIP headers forwarded to the telephony infrastructure for the call. Supports up to 20 headers (selected alphabetically if more than 20 are provided). Each key is converted to lowercase with hyphens retained. The payload is restricted to 1100 bytes to comply with RFC 3261 (UDP). Header values are not logged to ensure PII protection. **Migrating from v1:** Previously named `customAttributes`.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "example": {
+              "X-Correlation-Id": "12345"
+            }
+          }
+        }
+      },
+      "CampaignTaskParams": {
+        "title": "CAMPAIGN",
+        "type": "object",
+        "description": "Parameters for a `CAMPAIGN` telephony task.",
+        "required": [
+          "type",
+          "entryPointId"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "CAMPAIGN"
+            ],
+            "description": "Use `CAMPAIGN` for a campaign task.",
+            "example": "CAMPAIGN"
+          },
+          "entryPointId": {
+            "type": "string",
+            "description": "UUID of the entry point for the task. For `CALLBACK` and `OUTDIAL`, this must be an outbound entry point. For `EXECUTE_FLOW`, this must be an inbound entry point mapped to the flow to be triggered. **Migrating from v1:** Previously a top-level field, now nested under `channelProperties.taskParams`.",
+            "example": "aef6455f-ccd6-4261-bb00-e80f845c01b0"
+          },
+          "sipHeaders": {
+            "type": "object",
+            "nullable": true,
+            "description": "Optional map of SIP headers forwarded to the telephony infrastructure for the call. Supports up to 20 headers (selected alphabetically if more than 20 are provided). Each key is converted to lowercase with hyphens retained. The payload is restricted to 1100 bytes to comply with RFC 3261 (UDP). Header values are not logged to ensure PII protection. **Migrating from v1:** Previously named `customAttributes`.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "example": {
+              "X-Correlation-Id": "12345"
+            }
+          }
+        }
+      },
+      "CallbackTaskParams": {
+        "title": "CALLBACK",
+        "type": "object",
+        "description": "Parameters for a `CALLBACK` telephony task.",
+        "required": [
+          "type",
+          "entryPointId",
+          "callback"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "CALLBACK"
+            ],
+            "description": "Use `CALLBACK` when scheduling a callback.",
+            "example": "CALLBACK"
+          },
+          "entryPointId": {
+            "type": "string",
+            "description": "UUID of the entry point for the task. For `CALLBACK` and `OUTDIAL`, this must be an outbound entry point. For `EXECUTE_FLOW`, this must be an inbound entry point mapped to the flow to be triggered. **Migrating from v1:** Previously a top-level field, now nested under `channelProperties.taskParams`.",
+            "example": "aef6455f-ccd6-4261-bb00-e80f845c01b0"
+          },
+          "callback": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CallbackParams"
+              }
+            ],
+            "description": "Required when `taskParams.type` is `CALLBACK`. When provided, `type` must be `immediate` and `origin` must be `web`. **Migrating from v1:** Previously a top-level `callback` object with fields `callbackType` and `callbackOrigin`; now nested under `channelProperties.taskParams`."
+          },
+          "sipHeaders": {
+            "type": "object",
+            "nullable": true,
+            "description": "Optional map of SIP headers forwarded to the telephony infrastructure for the call. Supports up to 20 headers (selected alphabetically if more than 20 are provided). Each key is converted to lowercase with hyphens retained. The payload is restricted to 1100 bytes to comply with RFC 3261 (UDP). Header values are not logged to ensure PII protection. **Migrating from v1:** Previously named `customAttributes`.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "example": {
+              "X-Correlation-Id": "12345"
+            }
+          }
+        }
+      },
+      "ExecuteFlowTaskParams": {
+        "title": "EXECUTE_FLOW",
+        "type": "object",
+        "description": "Parameters for a `EXECUTE_FLOW` telephony task.",
+        "required": [
+          "type",
+          "entryPointId"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "EXECUTE_FLOW"
+            ],
+            "description": "Use `EXECUTE_FLOW` to trigger a predefined flow through an inbound entry point.",
+            "example": "EXECUTE_FLOW"
+          },
+          "entryPointId": {
+            "type": "string",
+            "description": "UUID of the entry point for the task. For `CALLBACK` and `OUTDIAL`, this must be an outbound entry point. For `EXECUTE_FLOW`, this must be an inbound entry point mapped to the flow to be triggered. **Migrating from v1:** Previously a top-level field, now nested under `channelProperties.taskParams`.",
+            "example": "aef6455f-ccd6-4261-bb00-e80f845c01b0"
+          },
+          "sipHeaders": {
+            "type": "object",
+            "nullable": true,
+            "description": "Optional map of SIP headers forwarded to the telephony infrastructure for the call. Supports up to 20 headers (selected alphabetically if more than 20 are provided). Each key is converted to lowercase with hyphens retained. The payload is restricted to 1100 bytes to comply with RFC 3261 (UDP). Header values are not logged to ensure PII protection. **Migrating from v1:** Previously named `customAttributes`.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "example": {
+              "X-Correlation-Id": "12345"
+            }
+          }
+        }
+      },
+      "RecordGreetingTaskParams": {
+        "title": "RECORD_GREETING",
+        "type": "object",
+        "description": "Parameters for a `RECORD_GREETING` telephony task.",
+        "required": [
+          "type",
+          "entryPointId"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "RECORD_GREETING"
+            ],
+            "description": "Use `RECORD_GREETING` to record a personalized agent greeting.",
+            "example": "RECORD_GREETING"
+          },
+          "entryPointId": {
+            "type": "string",
+            "description": "UUID of the entry point for the task. For `CALLBACK` and `OUTDIAL`, this must be an outbound entry point. For `EXECUTE_FLOW`, this must be an inbound entry point mapped to the flow to be triggered. **Migrating from v1:** Previously a top-level field, now nested under `channelProperties.taskParams`.",
+            "example": "aef6455f-ccd6-4261-bb00-e80f845c01b0"
+          },
+          "sipHeaders": {
+            "type": "object",
+            "nullable": true,
+            "description": "Optional map of SIP headers forwarded to the telephony infrastructure for the call. Supports up to 20 headers (selected alphabetically if more than 20 are provided). Each key is converted to lowercase with hyphens retained. The payload is restricted to 1100 bytes to comply with RFC 3261 (UDP). Header values are not logged to ensure PII protection. **Migrating from v1:** Previously named `customAttributes`.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "example": {
+              "X-Correlation-Id": "12345"
+            }
           }
         }
       },
