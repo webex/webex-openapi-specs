@@ -98645,7 +98645,7 @@
       "post": {
         "summary": "Perform Numbers Action",
         "operationId": "performNumbersAction",
-        "description": "Perform number usage action for the specified list of numbers. The required `action` query parameter specifies the operation to apply to the numbers in the request body. The API supports modifying number usage between STANDARD/SERVICE/ELIN.\n\nA phone number's usage type determines how it is used within a Webex Calling location. `STANDARD` numbers support regular calling and can be assigned to people, workspaces, or features. `SERVICE` numbers support services such as Auto Attendant, Call Queue, Hunt Groups, and Webex Contact Center. `ELIN` (Emergency Location Identification Number) numbers provide emergency services with accurate caller information and support callbacks to the person or workspace that initiated the emergency call, including people with extension-only lines.\n\nExecuting number actions requires an administrator auth token with a scope of `spark-admin:telephony_pstn_write`.",
+        "description": "Perform number usage action for the specified list of numbers. The required `action` query parameter specifies the operation to apply to the numbers in the request body. The API supports modifying number usage between STANDARD/SERVICE/ELIN.\n\nA phone number's usage type determines how it is used within a Webex Calling location. `STANDARD` numbers support regular calling and can be assigned to people, workspaces, or features. `SERVICE` numbers support services such as Auto Attendant, Call Queue, Hunt Groups, and Webex Contact Center. `ELIN` (Emergency Location Identification Number) numbers provide emergency services with accurate caller information and support callbacks to the person or workspace that initiated the emergency call, including people with extension-only lines.\n\nThe `modifyReserve` action reserves eligible numbers so they cannot be assigned. The `modifyRelease` action removes the reserved state so the numbers can be assigned again.\n\nExecuting number actions requires an administrator auth token with a scope of `spark-admin:telephony_pstn_write`.",
         "tags": [
           "PSTN"
         ],
@@ -190519,9 +190519,11 @@
         "enum": [
           "modifyElin",
           "modifyStandard",
-          "modifyService"
+          "modifyService",
+          "modifyReserve",
+          "modifyRelease"
         ],
-        "description": "Supported number usage actions.\n\n- `modifyElin` — Change the number usage to ELIN (Emergency Location Identification Number).\n- `modifyStandard` — Change the number usage to standard, which supports regular calling.\n- `modifyService` — Change the number usage to service, which is intended for calling features such as Auto Attendant, Call Queue, Hunt Groups, or Webex Contact Center."
+        "description": "Supported number usage actions.\n\n- `modifyElin` — Change the number usage to ELIN (Emergency Location Identification Number).\n- `modifyStandard` — Change the number usage to standard, which supports regular calling.\n- `modifyService` — Change the number usage to service, which is intended for calling features such as Auto Attendant, Call Queue, Hunt Groups, or Webex Contact Center.\n- `modifyReserve` — Reserve an eligible number so it cannot be assigned.\n- `modifyRelease` — Remove the reserved state so the number can be assigned again."
       },
       "ModifyNumbersActionRequest": {
         "type": "object",
