@@ -9519,7 +9519,7 @@
                         }
                       }
                     },
-                    "description": "A person's addresses."
+                    "description": "A person's addresses. Send an array of address objects, even for a single address."
                   },
                   "siteUrls": {
                     "type": "array",
