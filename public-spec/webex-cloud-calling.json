@@ -12,7 +12,7 @@
     },
     {
       "name": "AI Receptionist for Webex Calling",
-      "description": "APIs for managing AI Receptionists in Webex Calling."
+      "description": "APIs for managing AI Receptionists in Webex Calling, including knowledge base URL scraping capabilities."
     },
     {
       "name": "External Voicemail",
@@ -5323,7 +5323,7 @@
                       "fileName": "FAQ.pdf",
                       "fileSize": 1024,
                       "knowledgeType": "file",
-                      "status": "success",
+                      "status": "Success",
                       "createdAt": "2024-08-16T18:30:20.882Z",
                       "updatedAt": "2024-08-16T18:30:20.882Z"
                     }
@@ -5435,7 +5435,10 @@
                   "$ref": "#/components/schemas/CreateKnowledgeBaseDocumentResponse"
                 },
                 "example": {
-                  "id": "Y2lzY29zcGFyazovL3VzL0tCX0RPQ1VNRU5ULzY5YzNlY2NjZDc5MzYzZGM2ODliM2UyYw"
+                  "id": "Y2lzY29zcGFyazovL3VzL0tCX0RPQ1VNRU5ULzY5YzNlY2NjZDc5MzYzZGM2ODliM2UyYw",
+                  "status": "Created",
+                  "createdAt": "2024-08-16T18:30:20.882Z",
+                  "createdBy": "john.smith@example.com"
                 }
               }
             }
@@ -5955,6 +5958,428 @@
           },
           "504": {
             "description": "Gateway Timeout: An upstream server failed to respond on time. If your query uses max parameter, please try to reduce it."
+          }
+        }
+      }
+    },
+    "/telephony/config/knowledgeBases/{knowledgeBaseId}/documents/actions/validateUrl/invoke": {
+      "post": {
+        "summary": "Validate Knowledge Base Document Website URL",
+        "operationId": "validateKnowledgeBaseDocumentWebsiteUrl",
+        "description": "Validate that a website URL is secure and can be crawled before using it in a knowledge base document.\n\nAI Receptionist for Webex Calling with Knowledge Base URL Scraping allows administrators to pre-validate website URLs before adding them as knowledge base documents. The AI Receptionist uses crawled website content to answer caller questions, so URL validation ensures the target site is reachable, uses HTTPS, and passes Cisco Secure Access domain verification.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+        "tags": [
+          "AI Receptionist for Webex Calling",
+          "AI Receptionist"
+        ],
+        "parameters": [
+          {
+            "name": "knowledgeBaseId",
+            "in": "path",
+            "required": true,
+            "description": "Knowledge base ID.",
+            "example": "Y2lzY29zcGFyazovL3VzL0tOT1dMRURHRV9CQVNFLzY5ZWViNzE5MGRlMDAyZWZiZTA0MTU1ZA",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Optional target organization identifier for cross-organization or delegated access. Defaults to the token's organization if not provided.",
+            "example": "Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi85NmFiYzJhYS0zZGNjLTExZTUtYTE1Mi1mZTM0ODE5Y2RjOWE",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ValidateKnowledgeBaseDocumentWebsiteUrlRequest"
+              },
+              "example": {
+                "websiteUrl": "https://www.example.com"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK: The website URL is secure and crawlable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidateKnowledgeBaseDocumentWebsiteUrlResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request: The website URL is missing, invalid, cannot be parsed, failed SSL certificate validation, or was rejected by Cisco Secure Access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeBaseDocumentWebsiteUrlValidationError"
+                },
+                "examples": {
+                  "missingUrl": {
+                    "summary": "The required URL is missing",
+                    "value": {
+                      "errorCode": "WXC-BIFROST-AIR1007",
+                      "message": "The required url value is missing. This is a legacy, non-catalog code."
+                    }
+                  },
+                  "invalidUrl": {
+                    "summary": "The URL is invalid",
+                    "value": {
+                      "errorCode": "WXC-BIFROST-AIR1008",
+                      "message": "The URL format is invalid or the URL cannot be parsed."
+                    }
+                  },
+                  "sslValidationFailed": {
+                    "summary": "SSL certificate validation failed",
+                    "value": {
+                      "errorCode": "WXC-BIFROST-AIR1009",
+                      "message": "SSL certificate validation failed."
+                    }
+                  },
+                  "domainRejected": {
+                    "summary": "The domain was rejected or could not be verified",
+                    "value": {
+                      "errorCode": "WXC-BIFROST-AIR1010",
+                      "message": "Cisco Secure Access rejected the domain or could not verify it."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: Authentication credentials were missing or incorrect."
+          },
+          "403": {
+            "description": "Forbidden: The request is understood, but it has been refused or access is not allowed."
+          },
+          "404": {
+            "description": "Not Found: The knowledge base does not exist."
+          },
+          "500": {
+            "description": "Internal Server Error: URL categorization, domain validation, or organization verification failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeBaseDocumentWebsiteUrlValidationError"
+                },
+                "examples": {
+                  "categorizationFailed": {
+                    "summary": "URL categorization or domain validation failed",
+                    "value": {
+                      "errorCode": "WXC-BIFROST-AIR1011",
+                      "message": "URL categorization failed or the domain-validation service was unavailable."
+                    }
+                  },
+                  "organizationsApiFailure": {
+                    "summary": "Organization verification failed",
+                    "value": {
+                      "errorCode": "WXC-BIFROST-AIR1012",
+                      "message": "An internal error occurred while verifying the organization."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/telephony/config/knowledgeBases/{knowledgeBaseId}/documents/{documentId}/syncHistories": {
+      "get": {
+        "summary": "Get URL Document Sync Histories",
+        "operationId": "getKnowledgeBaseUrlDocumentSyncHistories",
+        "description": "Get the last 10 synchronization attempts for a knowledge base URL document.\n\nAI Receptionist for Webex Calling with Knowledge Base URL Scraping periodically crawls website URLs to keep knowledge base content current. Synchronization history records the processing outcome, timing, and any available change summary for each crawl attempt, allowing administrators to monitor content freshness and diagnose synchronization failures.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+        "tags": [
+          "AI Receptionist for Webex Calling",
+          "AI Receptionist"
+        ],
+        "parameters": [
+          {
+            "name": "knowledgeBaseId",
+            "in": "path",
+            "required": true,
+            "description": "Knowledge base ID.",
+            "example": "Y2lzY29zcGFyazovL3VzL0tOT1dMRURHRV9CQVNFLzY5ZWViNzE5MGRlMDAyZWZiZTA0MTU1ZA",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "description": "Document ID present inside the knowledge base. Must identify a URL document.",
+            "example": "Y2lzY29zcGFyazovL3VzL0tCX0RPQ1VNRU5ULzY5ZWViYWZmOWQyNzU0ZGI2NGUwNjZiMA",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Optional target organization identifier for cross-organization or delegated access. Defaults to the token's organization if not provided.",
+            "example": "Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi85NmFiYzJhYS0zZGNjLTExZTUtYTE1Mi1mZTM0ODE5Y2RjOWE",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetKnowledgeBaseUrlDocumentSyncHistoriesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request: An identifier is missing or invalid, the knowledge base does not belong to the organization, or sync histories were requested for a non-URL document.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeBaseUrlDocumentSyncHistoryError"
+                },
+                "examples": {
+                  "knowledgeBaseNotFound": {
+                    "summary": "The knowledge base does not exist or belongs to another organization",
+                    "value": {
+                      "errorCode": "WXC-BIFROST-AIR1000",
+                      "message": "The knowledge base does not exist or does not belong to the organization."
+                    }
+                  },
+                  "missingIdentifier": {
+                    "summary": "A required identifier is missing",
+                    "value": {
+                      "errorCode": "WXC-BIFROST-AIR1003",
+                      "message": "One or more organization, knowledge base, or datasource identifiers are missing."
+                    }
+                  },
+                  "invalidDatasource": {
+                    "summary": "The datasource is invalid or is not a URL source",
+                    "value": {
+                      "errorCode": "WXC-BIFROST-AIR1006",
+                      "message": "The datasource identifier is invalid or sync histories were requested for a non-URL source."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: Authentication credentials were missing or incorrect."
+          },
+          "403": {
+            "description": "Forbidden: The request is understood, but it has been refused or access is not allowed."
+          },
+          "404": {
+            "description": "Not Found: The document does not exist."
+          },
+          "500": {
+            "description": "Internal Server Error: Something went wrong on the server. If the issue persists, feel free to contact the [Webex Developer Support team](/explore/support)."
+          }
+        }
+      }
+    },
+    "/telephony/config/knowledgeBases/{knowledgeBaseId}/documents/{documentId}/actions/manualSync/invoke": {
+      "post": {
+        "summary": "Trigger Manual Sync for Website Document",
+        "operationId": "manualSyncDocument",
+        "description": "Manually trigger synchronization for a website (URL) document to refresh its content. This API is used to manually crawl and update the content from the specified website URL.\n\nAI Receptionist knowledge-base documents store information that the AI Receptionist uses to answer caller questions. Documents can be articles (text content), files (uploaded documents), or URLs (websites that are automatically crawled and synchronized).\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+        "tags": [
+          "AI Receptionist for Webex Calling",
+          "AI Receptionist"
+        ],
+        "parameters": [
+          {
+            "name": "knowledgeBaseId",
+            "in": "path",
+            "required": true,
+            "description": "Knowledge base ID.",
+            "example": "Y2lzY29zcGFyazovL3VzL0tOT1dMRURHRV9CQVNFLzY5ZWViNzE5MGRlMDAyZWZiZTA0MTU1ZA",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "description": "Document ID present inside the knowledge base. Must be a URL/website type document.",
+            "example": "Y2lzY29zcGFyazovL3VzL0tCX0RPQ1VNRU5ULzY5ZWViYWZmOWQyNzU0ZGI2NGUwNjZiMA",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Optional target organization identifier. Defaults to token's organization if not provided.",
+            "example": "Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi85NmFiYzJhYS0zZGNjLTExZTUtYTE1Mi1mZTM0ODE5Y2RjOWE",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK: The manual sync request was processed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManualSyncResponse"
+                },
+                "example": {
+                  "message": "Manual sync triggered successfully."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request: The request was invalid or the document is not a URL type."
+          },
+          "401": {
+            "description": "Unauthorized: Authentication credentials were missing or incorrect."
+          },
+          "403": {
+            "description": "Forbidden: The request is understood, but it has been refused or access is not allowed."
+          },
+          "404": {
+            "description": "Not Found: The URI requested is invalid or the resource requested does not exist."
+          },
+          "500": {
+            "description": "Internal Server Error: Something went wrong on the server. If the issue persists, feel free to contact the [Webex Developer Support team](/explore/support)."
+          }
+        }
+      }
+    },
+    "/telephony/config/knowledgeBaseDisclaimers": {
+      "get": {
+        "summary": "Get Knowledge Base Disclaimer Details",
+        "operationId": "getKnowledgeBaseDisclaimers",
+        "description": "Get the customer disclaimer acknowledgment details for knowledge base general and website (URL) documents.\n\nAI Receptionist knowledge-base documents store information that the AI Receptionist uses to answer caller questions. Before any general or website (URL) source documents are created, an administrator must accept the corresponding disclaimer. This API returns the current acknowledgment state for each source type.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+        "tags": [
+          "AI Receptionist for Webex Calling",
+          "AI Receptionist"
+        ],
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Organization ID. If not specified, the organization associated with the OAuth access token is used. Specify a target organization ID to perform cross-organization or delegated access.",
+            "example": "Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi85NmFiYzJhYS0zZGNjLTExZTUtYTE1Mi1mZTM0ODE5Y2RjOWE",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeBaseDisclaimersResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: Authentication credentials were missing or incorrect."
+          },
+          "403": {
+            "description": "Forbidden: The request is understood, but it has been refused or access is not allowed."
+          },
+          "404": {
+            "description": "Not Found: The URI requested is invalid or the resource requested does not exist."
+          },
+          "500": {
+            "description": "Internal Server Error: Something went wrong on the server. If the issue persists, feel free to contact the [Webex Developer Support team](/explore/support)."
+          }
+        }
+      },
+      "post": {
+        "summary": "Accept Knowledge Base Disclaimer",
+        "operationId": "acceptKnowledgeBaseDisclaimer",
+        "description": "Accept the customer disclaimer for knowledge base general or website (URL) documents.\n\nAI Receptionist knowledge-base documents store information that the AI Receptionist uses to answer caller questions. Before any general or website (URL) source documents are created, an administrator must accept the corresponding disclaimer by specifying the disclaimer type.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+        "tags": [
+          "AI Receptionist for Webex Calling",
+          "AI Receptionist"
+        ],
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "Organization ID. If not specified, the organization associated with the OAuth access token is used. Specify a target organization ID to perform cross-organization or delegated access.",
+            "example": "Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi85NmFiYzJhYS0zZGNjLTExZTUtYTE1Mi1mZTM0ODE5Y2RjOWE",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptKnowledgeBaseDisclaimerRequest"
+              },
+              "example": {
+                "acknowledgementType": "websiteSources"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content: The disclaimer was successfully accepted."
+          },
+          "400": {
+            "description": "Bad Request: The request was invalid or cannot be otherwise served."
+          },
+          "401": {
+            "description": "Unauthorized: Authentication credentials were missing or incorrect."
+          },
+          "403": {
+            "description": "Forbidden: The request is understood, but it has been refused or access is not allowed."
+          },
+          "404": {
+            "description": "Not Found: The URI requested is invalid or the resource requested does not exist."
+          },
+          "500": {
+            "description": "Internal Server Error: Something went wrong on the server. If the issue persists, feel free to contact the [Webex Developer Support team](/explore/support)."
           }
         }
       }
@@ -154719,6 +155144,11 @@
             "description": "The cumulative size (in bytes) of all files stored in the Knowledge Base.",
             "example": 210
           },
+          "websitesCount": {
+            "type": "integer",
+            "description": "The total count of website URL documents in the Knowledge Base. Present when the Knowledge Base URL Scraping feature is enabled.",
+            "example": 2
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time",
@@ -154783,6 +155213,11 @@
             "description": "The cumulative size (in bytes) of all files stored in the Knowledge Base.",
             "example": 210
           },
+          "websitesCount": {
+            "type": "integer",
+            "description": "The total count of website URL documents in the Knowledge Base. Present when the Knowledge Base URL Scraping feature is enabled.",
+            "example": 2
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time",
@@ -154810,6 +155245,7 @@
           "documentsCount": 5,
           "filesCount": 3,
           "filesSize": 210,
+          "websitesCount": 2,
           "createdAt": "2024-08-16T18:30:20.882Z",
           "updatedAt": "2024-08-16T18:30:20.882Z",
           "mappedBots": [
@@ -154924,7 +155360,7 @@
           "documents": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/KnowledgeBaseDocument"
+              "$ref": "#/components/schemas/KnowledgeBaseDocumentListItem"
             },
             "description": "List of documents in the Knowledge Base."
           }
@@ -154940,7 +155376,7 @@
               "fileName": "FAQ.pdf",
               "fileSize": 1024,
               "knowledgeType": "file",
-              "status": "success",
+              "status": "Success",
               "createdAt": "2024-08-16T18:30:20.882Z",
               "updatedAt": "2024-08-16T18:30:20.882Z"
             }
@@ -155026,17 +155462,41 @@
       "CreateKnowledgeBaseDocumentResponse": {
         "type": "object",
         "required": [
-          "id"
+          "id",
+          "createdAt",
+          "status"
         ],
         "properties": {
           "id": {
             "type": "string",
             "description": "Unique identifier of the newly created document.",
             "example": "Y2lzY29zcGFyazovL3VzL0tCX0RPQ1VNRU5ULzY5YzNlY2NjZDc5MzYzZGM2ODliM2UyYw"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DocumentProcessingStatus"
+              }
+            ],
+            "description": "Processing status of the newly created document."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp indicating when the document was created, in ISO 8601 format.",
+            "example": "2024-08-16T18:30:20.882Z"
+          },
+          "createdBy": {
+            "type": "string",
+            "description": "Username of the administrator who created the document.",
+            "example": "john.smith@example.com"
           }
         },
         "example": {
-          "id": "Y2lzY29zcGFyazovL3VzL0tCX0RPQ1VNRU5ULzY5YzNlY2NjZDc5MzYzZGM2ODliM2UyYw"
+          "id": "Y2lzY29zcGFyazovL3VzL0tCX0RPQ1VNRU5ULzY5YzNlY2NjZDc5MzYzZGM2ODliM2UyYw",
+          "status": "Created",
+          "createdAt": "2024-08-16T18:30:20.882Z",
+          "createdBy": "john.smith@example.com"
         }
       },
       "UpdateKnowledgeBaseDocumentRequest": {
@@ -155681,6 +156141,496 @@
             "type": "boolean",
             "description": "When `true`, an announcement is played when call recording starts for PSTN calls.",
             "example": false
+          }
+        }
+      },
+      "DocumentProcessingStatus": {
+        "type": "string",
+        "description": "Processing status of a knowledge base document or synchronization attempt. The API guarantees that only the values listed below are returned; any unrecognized upstream processing status is mapped to `UNKNOWN` and the raw value is logged internally but never exposed in the response.\n\n- `Created` — The document record has been persisted but processing has not yet been queued.\n- `Queued for syncing` — The URL document is waiting in the queue for website crawling to begin.\n- `Syncing` — The web crawler is actively retrieving content from the source website.\n- `Queued for processing` — The crawled or uploaded content has been received and is waiting to be ingested into the knowledge base.\n- `Processing` — The content is being indexed and transformed for use by the AI Receptionist.\n- `Success` — Processing or synchronization completed successfully and the content is available in the knowledge base.\n- `Failed to sync` — The web crawler could not retrieve content from the source website, for example due to a network error or SSL failure.\n- `Failed` — Document processing failed after content was retrieved, for example due to an extraction or indexing error.\n- `UNKNOWN` — The upstream service returned a status value that is not mapped to a known state. Bifrost maps any unrecognized value to `UNKNOWN` and logs the raw upstream status internally for diagnostic purposes.",
+        "enum": [
+          "Created",
+          "Queued for syncing",
+          "Syncing",
+          "Queued for processing",
+          "Processing",
+          "Success",
+          "Failed to sync",
+          "Failed",
+          "UNKNOWN"
+        ],
+        "example": "Success"
+      },
+      "KnowledgeBaseDocumentListItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the document.",
+            "example": "Y2lzY29zcGFyazovL3VzL0tCX0RPQ1VNRU5ULzY5ZWViYWZmOWQyNzU0ZGI2NGUwNjZiMA"
+          },
+          "knowledgeBaseId": {
+            "type": "string",
+            "description": "Unique identifier for the Knowledge Base this document belongs to.",
+            "example": "Y2lzY29zcGFyazovL3VzL0tOT1dMRURHRV9CQVNFLzY5ZWViNzE5MGRlMDAyZWZiZTA0MTU1ZA"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the document.",
+            "example": "AIReceptionistChangesDoc"
+          },
+          "content": {
+            "type": "string",
+            "description": "Content of the document (for article type documents).",
+            "example": "AIReceptionistChangesDoc"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the document.",
+            "example": "Documentation for AI Receptionist changes"
+          },
+          "fileName": {
+            "type": "string",
+            "description": "Original file name if the document was uploaded as a file.",
+            "example": "document.pdf"
+          },
+          "fileSize": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Size of the document in bytes.",
+            "example": 210
+          },
+          "websiteUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "The website URL (for URL type documents).",
+            "example": "https://www.example.com"
+          },
+          "knowledgeType": {
+            "type": "string",
+            "description": "Type of knowledge content.",
+            "example": "article"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DocumentProcessingStatus"
+              }
+            ],
+            "description": "Processing status of the document."
+          },
+          "errorMessage": {
+            "type": "string",
+            "description": "Error details when document processing failed.",
+            "example": "Failed to crawl website"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp indicating when the document was created, in ISO 8601 format.",
+            "example": "2024-08-16T18:30:20.882Z"
+          },
+          "createdBy": {
+            "type": "string",
+            "description": "Username of the administrator who created the document.",
+            "example": "john.smith@example.com"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp indicating when the document was last modified, in ISO 8601 format.",
+            "example": "2024-08-16T18:30:20.882Z"
+          }
+        }
+      },
+      "KnowledgeBaseDocumentListError": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "type": "string",
+            "description": "Error code identifying the specific failure.",
+            "example": "WXC-BIFROST-AIR1000"
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable description of the error.",
+            "example": "The knowledge base does not exist or does not belong to the organization."
+          }
+        }
+      },
+      "CreateArticleKnowledgeBaseDocumentRequest": {
+        "type": "object",
+        "required": [
+          "name",
+          "content"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the document. Cannot exceed 64 characters (60 characters if auto_ingestion_enabled is true).",
+            "example": "Creating a document",
+            "maxLength": 64
+          },
+          "description": {
+            "type": "string",
+            "description": "A human-readable description providing additional context about the article document.",
+            "example": "This is a test document",
+            "maxLength": 800
+          },
+          "content": {
+            "type": "string",
+            "description": "Content body of the article document.",
+            "example": "Creating a document content"
+          },
+          "knowledgeType": {
+            "type": "string",
+            "enum": [
+              "article"
+            ],
+            "default": "article",
+            "description": "The type of document:\n\n- `article` — text content entered directly. When omitted, the server defaults this field to `article`, preserving compatibility with legacy requests that supply only `name` and `content`.",
+            "example": "article"
+          }
+        },
+        "example": {
+          "name": "Company FAQ",
+          "content": "This document contains frequently asked questions about our company services.",
+          "knowledgeType": "article"
+        }
+      },
+      "CreateUrlKnowledgeBaseDocumentRequest": {
+        "type": "object",
+        "required": [
+          "name",
+          "description",
+          "knowledgeType",
+          "websiteUrl"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the document. Cannot exceed 64 characters.",
+            "example": "Creating a URL document",
+            "maxLength": 64
+          },
+          "description": {
+            "type": "string",
+            "description": "A human-readable description providing additional context about the URL document.",
+            "example": "Documentation website for the AI Receptionist",
+            "maxLength": 800
+          },
+          "content": {
+            "type": "string",
+            "description": "Optional initial content for the URL document.",
+            "example": "Initial content for the URL document"
+          },
+          "knowledgeType": {
+            "type": "string",
+            "enum": [
+              "url"
+            ],
+            "description": "The type of document:\n\n- `url` — a website that is automatically crawled and synchronized.",
+            "example": "url"
+          },
+          "websiteUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "The website URL to be crawled. Maximum length 2048 characters.",
+            "example": "https://www.example.com",
+            "maxLength": 2048
+          },
+          "crawlFilters": {
+            "type": "object",
+            "description": "Different filters and settings for crawling the website.",
+            "properties": {
+              "allowedDomains": {
+                "type": "array",
+                "description": "List of allowed domains to crawl.",
+                "items": {
+                  "type": "string"
+                },
+                "example": [
+                  "example.com",
+                  "docs.example.com"
+                ]
+              },
+              "excludedTags": {
+                "type": "array",
+                "description": "HTML tags to exclude during crawling.",
+                "items": {
+                  "type": "string"
+                },
+                "example": [
+                  "script",
+                  "style"
+                ]
+              },
+              "patternFilters": {
+                "type": "array",
+                "description": "URL pattern filters for crawling.",
+                "items": {
+                  "type": "string"
+                },
+                "example": [
+                  "/docs/*",
+                  "/help/*"
+                ]
+              }
+            }
+          },
+          "crawlDepth": {
+            "type": "integer",
+            "description": "Maximum depth of links to follow when crawling the website.",
+            "example": 3,
+            "minimum": 0,
+            "maximum": 10
+          },
+          "maxPages": {
+            "type": "integer",
+            "description": "Maximum number of pages to crawl from the website.",
+            "example": 100,
+            "minimum": 1
+          }
+        },
+        "example": {
+          "name": "Company Website",
+          "description": "Documentation website for the AI Receptionist",
+          "websiteUrl": "https://www.example.com",
+          "knowledgeType": "url"
+        }
+      },
+      "ValidateKnowledgeBaseDocumentWebsiteUrlRequest": {
+        "type": "object",
+        "required": [
+          "websiteUrl"
+        ],
+        "properties": {
+          "websiteUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "The website URL to validate before creating a URL knowledge base document.",
+            "example": "https://www.example.com"
+          }
+        },
+        "example": {
+          "websiteUrl": "https://www.example.com"
+        }
+      },
+      "ValidateKnowledgeBaseDocumentWebsiteUrlResponse": {
+        "type": "object",
+        "properties": {
+          "websiteUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "The website URL that was validated.",
+            "example": "https://www.example.com"
+          },
+          "isValid": {
+            "type": "boolean",
+            "description": "Whether the URL passed all validation checks.",
+            "example": true
+          }
+        },
+        "example": {
+          "websiteUrl": "https://www.example.com",
+          "isValid": true
+        }
+      },
+      "KnowledgeBaseDocumentWebsiteUrlValidationError": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "type": "string",
+            "description": "Error code identifying the specific validation failure.",
+            "example": "WXC-BIFROST-AIR1008"
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable description of the validation error.",
+            "example": "The URL format is invalid or the URL cannot be parsed."
+          }
+        }
+      },
+      "GetKnowledgeBaseUrlDocumentSyncHistoriesResponse": {
+        "type": "object",
+        "properties": {
+          "syncHistories": {
+            "type": "array",
+            "description": "List of the last 10 synchronization attempts for this URL document, ordered from most recent to oldest.",
+            "items": {
+              "$ref": "#/components/schemas/KnowledgeBaseUrlDocumentSyncHistory"
+            }
+          }
+        },
+        "example": {
+          "syncHistories": [
+            {
+              "status": "Success",
+              "createdBy": "john.smith@example.com",
+              "startTime": "2024-08-16T18:00:00.000Z",
+              "endTime": "2024-08-16T18:05:00.000Z",
+              "changeSummary": "Website content was synchronized successfully."
+            }
+          ]
+        }
+      },
+      "KnowledgeBaseUrlDocumentSyncHistory": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DocumentProcessingStatus"
+              }
+            ],
+            "description": "Current processing status of the URL document synchronization."
+          },
+          "createdBy": {
+            "type": "string",
+            "description": "Username of the administrator who created the website URL. Omitted when creator information is unavailable for the synchronization attempt.",
+            "example": "john.smith@example.com"
+          },
+          "startTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when the document synchronization started, in ISO 8601 format. Omitted while the attempt is queued and has not started.",
+            "example": "2024-08-16T18:30:20.882Z"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when the document synchronization completed, in ISO 8601 format. Omitted until the attempt reaches a terminal status.",
+            "example": "2024-08-16T18:30:20.882Z"
+          },
+          "changeSummary": {
+            "type": "string",
+            "description": "Changes identified between the previous synchronization and the current synchronization. Omitted when the attempt has not completed successfully or no change summary is available.",
+            "example": "Website content was synchronized successfully."
+          },
+          "errorMessage": {
+            "type": "string",
+            "description": "Error details when the web crawler synchronization fails. Present only when status is 'Failed' or 'Failed to sync'.",
+            "example": "This knowledge base has reached the maximum of 1 concurrent crawling jobs. Try again in a few minutes."
+          }
+        }
+      },
+      "KnowledgeBaseUrlDocumentSyncHistoryError": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "type": "string",
+            "description": "Error code identifying the specific failure.",
+            "example": "WXC-BIFROST-AIR1006"
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable description of the error.",
+            "example": "The datasource identifier is invalid or sync histories were requested for a non-URL source."
+          }
+        }
+      },
+      "ManualSyncResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Confirmation message for the manual sync request.",
+            "example": "Manual sync triggered successfully."
+          }
+        },
+        "example": {
+          "message": "Manual sync triggered successfully."
+        }
+      },
+      "AcceptKnowledgeBaseDisclaimerRequest": {
+        "type": "object",
+        "required": [
+          "acknowledgementType"
+        ],
+        "properties": {
+          "acknowledgementType": {
+            "type": "string",
+            "description": "Disclaimer type. Identifies the knowledge base source type for which the administrator is accepting the disclaimer.\n- `generalSources`: Accept the disclaimer for general text-based articles and file-uploaded documents in the knowledge base.\n- `websiteSources`: Accepts the disclaimer for website (URL) documents that are automatically crawled and synchronized.",
+            "enum": [
+              "generalSources",
+              "websiteSources"
+            ],
+            "example": "generalSources"
+          }
+        },
+        "example": {
+          "acknowledgementType": "websiteSources"
+        }
+      },
+      "KnowledgeBaseDisclaimersResponse": {
+        "type": "object",
+        "required": [
+          "acknowledgements"
+        ],
+        "properties": {
+          "acknowledgements": {
+            "type": "object",
+            "description": "The list of administrator acknowledged source details.",
+            "required": [
+              "generalSources",
+              "websiteSources"
+            ],
+            "properties": {
+              "generalSources": {
+                "type": "object",
+                "description": "The details of general source administrator acknowledgment.",
+                "required": [
+                  "acknowledged"
+                ],
+                "properties": {
+                  "acknowledged": {
+                    "type": "boolean",
+                    "description": "Disclaimer type for document with general document: when this is true, it means the administrator has already acknowledged it; when false, the administrator is yet to acknowledge.",
+                    "example": true
+                  },
+                  "acknowledgedAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Timestamp indicating when the document was acknowledged for general document, in ISO 8601 format.",
+                    "example": "2024-08-16T18:30:20.882Z"
+                  }
+                }
+              },
+              "websiteSources": {
+                "type": "object",
+                "description": "The details of website source administrator acknowledgment.",
+                "required": [
+                  "acknowledged"
+                ],
+                "properties": {
+                  "acknowledged": {
+                    "type": "boolean",
+                    "description": "Disclaimer type for document with website document: when this is true, it means the administrator has already acknowledged it; when false, the administrator is yet to acknowledge.",
+                    "example": true
+                  },
+                  "acknowledgedAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Timestamp indicating when the document was acknowledged for website document, in ISO 8601 format.",
+                    "example": "2024-08-16T18:30:20.882Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "example": {
+          "acknowledgements": {
+            "generalSources": {
+              "acknowledged": true,
+              "acknowledgedAt": "2024-08-16T18:30:20.882Z"
+            },
+            "websiteSources": {
+              "acknowledged": true,
+              "acknowledgedAt": "2024-08-16T18:30:20.882Z"
+            }
           }
         }
       },
