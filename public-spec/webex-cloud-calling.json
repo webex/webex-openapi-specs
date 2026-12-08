@@ -129580,7 +129580,7 @@
         },
         "summary": "Create a Webhook Interest Registration",
         "operationId": "createWebhookInterestRegistration",
-        "description": "Adds or updates a webhook interest registration associated with the authenticated user and the client derived from the access token. At least one item in `interests` is required and `duration` is optional. The client identifier is not supplied in the request. If a registration does not already exist for the authenticated user and client, it is created; otherwise, it is updated with the incoming registration information.\n\nRegistrations are managed for a specific user and client, but registered interests apply to all applicable webhooks in the organization.\n\nThis API is reserved for administrators and requires the `spark-admin:calls_read` scope.",
+        "description": "Adds or updates a webhook interest registration associated with the authenticated user and the client derived from the access token. At least one item in `interests` is required and `duration` is optional. The client identifier is not supplied in the request. If a registration does not already exist for the authenticated user and client, it is created; otherwise, it is updated with the incoming registration information.\n\nRegistrations are managed for a specific user and client, but registered interests apply to all applicable webhooks in the organization. The API accepts `Workspaces` and `Virtual Lines` as actor interests, but these values do not currently control webhook event delivery.\n\nThis API is reserved for administrators and requires the `spark-admin:calls_read` scope.",
         "tags": [
           "Webhook Interest Registrations"
         ],
@@ -201170,7 +201170,7 @@
               "Virtual Lines"
             ],
             "example": "Workspaces",
-            "description": "Actor-based interest. Set exactly one of `resource` or `actor` per interest entry.\n\n- `Workspaces` - Enables telephony webhook events associated with workspace actors.\n- `Virtual Lines` - Enables telephony webhook events associated with virtual line actors."
+            "description": "Actor-based interest. Set exactly one of `resource` or `actor` per entry.\n\n- `Workspaces` - Reserved for future use; currently has no effect.\n- `Virtual Lines` - Reserved for future use; currently has no effect."
           }
         }
       },
