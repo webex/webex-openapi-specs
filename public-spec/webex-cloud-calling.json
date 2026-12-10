@@ -5382,7 +5382,7 @@
       "post": {
         "summary": "Create Knowledge Base Document",
         "operationId": "createKnowledgeBaseDocument",
-        "description": "Create a new document in a Knowledge Base.\n\nDocuments are content entries in a Knowledge Base that AI Receptionists use to answer caller queries. This API creates a document with specified name and content.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+        "description": "Create a new document in a Knowledge Base.\n\nDocuments are content entries in a Knowledge Base that AI Receptionists use to answer caller queries. A document can be an article (text content entered directly) or a URL (a website that is crawled and synchronized automatically). Set `knowledgeType` to `article` or `url` to choose the type. Use the Upload Knowledge Base Document API to add a file.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -5419,9 +5419,39 @@
               "schema": {
                 "$ref": "#/components/schemas/CreateKnowledgeBaseDocumentRequest"
               },
-              "example": {
-                "name": "Company FAQ",
-                "content": "This document contains frequently asked questions about our company services."
+              "examples": {
+                "article": {
+                  "summary": "Article document",
+                  "value": {
+                    "name": "Company FAQ",
+                    "content": "This document contains frequently asked questions about our company services.",
+                    "knowledgeType": "article"
+                  }
+                },
+                "url": {
+                  "summary": "URL document",
+                  "value": {
+                    "name": "Company website",
+                    "description": "Public website with information about our company services.",
+                    "knowledgeType": "url",
+                    "websiteUrl": "https://www.example.com",
+                    "crawlDepth": 1,
+                    "maxPages": 50,
+                    "crawlFilters": {
+                      "allowedDomains": [
+                        "docs.example.com"
+                      ],
+                      "excludedTags": [
+                        "footer",
+                        "nav"
+                      ],
+                      "patternFilters": [
+                        "*/blog/*",
+                        "*/careers/*"
+                      ]
+                    }
+                  }
+                }
               }
             }
           }
@@ -5444,7 +5474,7 @@
             }
           },
           "400": {
-            "description": "Bad Request: The request was invalid or cannot be otherwise served. An accompanying error message will explain further."
+            "description": "Bad Request: The request was invalid or cannot be otherwise served. An accompanying error message will explain further. For example, the Knowledge Base does not exist or does not belong to the organization, or a required acknowledgement is missing."
           },
           "401": {
             "description": "Unauthorized: Authentication credentials were missing or incorrect."
@@ -5662,7 +5692,7 @@
       "put": {
         "summary": "Modify Knowledge Base Document",
         "operationId": "updateKnowledgeBaseDocument",
-        "description": "Modify a document in a Knowledge Base.\n\nDocuments are content entries in a Knowledge Base that AI Receptionists use to answer caller queries. This API allows updating the name and content of an existing document.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+        "description": "Modify a document in a Knowledge Base.\n\nDocuments are content entries in a Knowledge Base that AI Receptionists use to answer caller queries. This API allows updating the name, description and content of an existing article document, or the website URL and crawl settings of an existing URL document. A URL document can be modified only when it is not queued, syncing or being processed.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -5711,9 +5741,38 @@
               "schema": {
                 "$ref": "#/components/schemas/UpdateKnowledgeBaseDocumentRequest"
               },
-              "example": {
-                "name": "Updated FAQ Document",
-                "content": "This is the updated content for the FAQ document."
+              "examples": {
+                "article": {
+                  "summary": "Modify an article document",
+                  "value": {
+                    "name": "Updated FAQ Document",
+                    "content": "This is the updated content for the FAQ document."
+                  }
+                },
+                "url": {
+                  "summary": "Modify a URL document",
+                  "value": {
+                    "description": "Public website with information about our company services.",
+                    "knowledgeType": "url",
+                    "websiteUrl": "https://www.example.com",
+                    "crawlDepth": 2,
+                    "maxPages": 100,
+                    "crawlFilters": {
+                      "allowedDomains": [
+                        "docs.example.com"
+                      ],
+                      "excludedTags": [
+                        "footer",
+                        "nav",
+                        "form"
+                      ],
+                      "patternFilters": [
+                        "*/blog/*",
+                        "*/careers/*"
+                      ]
+                    }
+                  }
+                }
               }
             }
           }
@@ -5723,7 +5782,7 @@
             "description": "No Content"
           },
           "400": {
-            "description": "Bad Request: The request was invalid or cannot be otherwise served. An accompanying error message will explain further."
+            "description": "Bad Request: The request was invalid or cannot be otherwise served. An accompanying error message will explain further. For example, the Knowledge Base does not exist or does not belong to the organization, a required acknowledgement is missing, or the URL document is queued, syncing or being processed and cannot be modified."
           },
           "401": {
             "description": "Unauthorized: Authentication credentials were missing or incorrect."
@@ -5732,7 +5791,7 @@
             "description": "Forbidden: The request is understood, but it has been refused or access is not allowed."
           },
           "404": {
-            "description": "Not Found: The URI requested is invalid or the resource requested, such as a user, does not exist. Also returned when the requested format is not supported by the requested method."
+            "description": "Not Found: The URI requested is invalid or the resource requested, such as a document, does not exist. Also returned when the requested format is not supported by the requested method."
           },
           "500": {
             "description": "Internal Server Error: Something went wrong on the server. If the issue persists, feel free to contact the [Webex Developer Support team](/explore/support)."
@@ -155435,28 +155494,21 @@
         }
       },
       "CreateKnowledgeBaseDocumentRequest": {
-        "type": "object",
-        "required": [
-          "name",
-          "content"
-        ],
-        "properties": {
-          "name": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 64,
-            "description": "The display name assigned to the Knowledge Base document. Used to identify the document across the platform.",
-            "example": "Company FAQ"
+        "description": "Request body to create a Knowledge Base document. Set `knowledgeType` to `article` to create a text document, or to `url` to create a document from a website that is crawled and synchronized.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/CreateArticleKnowledgeBaseDocumentRequest"
           },
-          "content": {
-            "type": "string",
-            "description": "The content of the document.",
-            "example": "This document contains frequently asked questions about our company services."
+          {
+            "$ref": "#/components/schemas/CreateUrlKnowledgeBaseDocumentRequest"
           }
-        },
-        "example": {
-          "name": "Company FAQ",
-          "content": "This document contains frequently asked questions about our company services."
+        ],
+        "discriminator": {
+          "propertyName": "knowledgeType",
+          "mapping": {
+            "article": "#/components/schemas/CreateArticleKnowledgeBaseDocumentRequest",
+            "url": "#/components/schemas/CreateUrlKnowledgeBaseDocumentRequest"
+          }
         }
       },
       "CreateKnowledgeBaseDocumentResponse": {
@@ -155512,8 +155564,83 @@
           },
           "content": {
             "type": "string",
-            "description": "The content of the document.",
+            "description": "The content of the document. Applies to article documents.",
             "example": "This is the updated content for the FAQ document."
+          },
+          "description": {
+            "type": "string",
+            "description": "A human-readable description. Mandatory for URL documents, optional for article documents.",
+            "example": "Updated description",
+            "maxLength": 800
+          },
+          "knowledgeType": {
+            "type": "string",
+            "enum": [
+              "article",
+              "url",
+              "file"
+            ],
+            "description": "The type of document:\n- `article`: Text content directly entered\n- `url`: Website that is automatically crawled and synchronized\n- `file`: Uploaded document file",
+            "example": "url"
+          },
+          "websiteUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "The website URL to be crawled (for URL type documents). Maximum length 2048 characters.",
+            "example": "https://www.example.com",
+            "maxLength": 2048
+          },
+          "crawlFilters": {
+            "type": "object",
+            "description": "Different filters and settings for crawling the website.",
+            "properties": {
+              "allowedDomains": {
+                "type": "array",
+                "description": "List of allowed domains or subdomains to crawl. A maximum of 10 entries can be provided.",
+                "maxItems": 10,
+                "items": {
+                  "type": "string"
+                },
+                "example": [
+                  "docs.example.com"
+                ]
+              },
+              "excludedTags": {
+                "type": "array",
+                "description": "HTML tags to exclude during crawling.",
+                "items": {
+                  "type": "string"
+                },
+                "example": [
+                  "footer",
+                  "nav",
+                  "form"
+                ]
+              },
+              "patternFilters": {
+                "type": "array",
+                "description": "URL patterns to exclude from crawling. A maximum of 10 entries can be provided.",
+                "maxItems": 10,
+                "items": {
+                  "type": "string"
+                },
+                "example": [
+                  "*/blog/*",
+                  "*/careers/*"
+                ]
+              }
+            }
+          },
+          "crawlDepth": {
+            "type": "integer",
+            "description": "Maximum depth of links to follow when crawling the website.",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "maxPages": {
+            "type": "integer",
+            "description": "Maximum number of pages to crawl from the website.",
+            "minimum": 1
           }
         },
         "example": {
@@ -156272,13 +156399,13 @@
           },
           "description": {
             "type": "string",
-            "description": "A human-readable description providing additional context about the article document.",
+            "description": "A human-readable description providing additional context about the article document. Optional for article documents. Cannot exceed 800 characters.",
             "example": "This is a test document",
             "maxLength": 800
           },
           "content": {
             "type": "string",
-            "description": "Content body of the article document.",
+            "description": "Content body of the article document. Required for article documents.",
             "example": "Creating a document content"
           },
           "knowledgeType": {
@@ -156314,13 +156441,13 @@
           },
           "description": {
             "type": "string",
-            "description": "A human-readable description providing additional context about the URL document.",
+            "description": "A human-readable description providing additional context about the URL document. Required for URL documents. Cannot exceed 800 characters.",
             "example": "Documentation website for the AI Receptionist",
             "maxLength": 800
           },
           "content": {
             "type": "string",
-            "description": "Optional initial content for the URL document.",
+            "description": "Content body of the URL document. Optional for URL documents.",
             "example": "Initial content for the URL document"
           },
           "knowledgeType": {
@@ -156334,17 +156461,18 @@
           "websiteUrl": {
             "type": "string",
             "format": "uri",
-            "description": "The website URL to be crawled. Maximum length 2048 characters.",
+            "description": "The website URL to be crawled. Required for URL documents. Maximum length 2048 characters.",
             "example": "https://www.example.com",
             "maxLength": 2048
           },
           "crawlFilters": {
             "type": "object",
-            "description": "Different filters and settings for crawling the website.",
+            "description": "Different filters and settings for crawling the website. No filters are applied unless they are provided, except for `excludedTags`, which defaults to `footer` and `nav`.",
             "properties": {
               "allowedDomains": {
                 "type": "array",
-                "description": "List of allowed domains to crawl.",
+                "description": "List of allowed domains or subdomains to crawl. A maximum of 10 entries can be provided.",
+                "maxItems": 10,
                 "items": {
                   "type": "string"
                 },
@@ -156355,39 +156483,47 @@
               },
               "excludedTags": {
                 "type": "array",
-                "description": "HTML tags to exclude during crawling.",
+                "description": "HTML tags to exclude during crawling. Defaults to `footer` and `nav` when not provided.",
+                "default": [
+                  "footer",
+                  "nav"
+                ],
                 "items": {
                   "type": "string"
                 },
                 "example": [
-                  "script",
-                  "style"
+                  "footer",
+                  "nav",
+                  "form"
                 ]
               },
               "patternFilters": {
                 "type": "array",
-                "description": "URL pattern filters for crawling.",
+                "description": "URL patterns to exclude from crawling. A maximum of 10 entries can be provided.",
+                "maxItems": 10,
                 "items": {
                   "type": "string"
                 },
                 "example": [
-                  "/docs/*",
-                  "/help/*"
+                  "*/blog/*",
+                  "*/careers/*"
                 ]
               }
             }
           },
           "crawlDepth": {
             "type": "integer",
-            "description": "Maximum depth of links to follow when crawling the website.",
-            "example": 3,
+            "description": "Maximum depth of links to follow when crawling the website. Defaults to `1`.",
+            "default": 1,
+            "example": 1,
             "minimum": 0,
             "maximum": 10
           },
           "maxPages": {
             "type": "integer",
-            "description": "Maximum number of pages to crawl from the website.",
-            "example": 100,
+            "description": "Maximum number of pages to crawl from the website. Defaults to `50`.",
+            "default": 50,
+            "example": 50,
             "minimum": 1
           }
         },
