@@ -5,7 +5,12 @@
     "version": "1.0.0",
     "description": "The Webex Messaging APIs offer robust programmatic access to messaging features within Webex, including sending and receiving messages, managing spaces, memberships, attachments, and moderating content. These APIs enable integration with bots, workflow automation, notification systems, and custom messaging solutions to enhance team collaboration and productivity. Use cases include building chatbots, integrating with ticketing or alerting platforms, automating onboarding flows, and creating custom collaboration experiences tailored to business needs."
   },
-  "tags": [],
+  "tags": [
+    {
+      "name": "Presence",
+      "description": "Batch retrieval of current presence for Webex people."
+    }
+  ],
   "paths": {
     "/attachment/actions": {
       "post": {
@@ -19878,6 +19883,119 @@
           }
         }
       },
+      "PresenceRequest": {
+        "type": "object",
+        "description": "A batch of people to query.",
+        "required": [
+          "subjects"
+        ],
+        "properties": {
+          "subjects": {
+            "type": "array",
+            "title": "Webex Person IDs",
+            "description": "Encoded Webex person IDs returned by the People API. Pass these IDs in the subjects array; email addresses and raw UUIDs are not accepted. Empty batches are accepted. The caller's configured batch limit also applies.",
+            "maxItems": 1000,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "description": "An encoded Webex person ID.",
+              "example": "Y2lzY29zcGFyazovL3VzL1BFT1BMRS8wMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDE"
+            },
+            "example": [
+              "Y2lzY29zcGFyazovL3VzL1BFT1BMRS8wMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDE",
+              "Y2lzY29zcGFyazovL3VzL1BFT1BMRS8wMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDI"
+            ]
+          }
+        },
+        "example": {
+          "subjects": [
+            "Y2lzY29zcGFyazovL3VzL1BFT1BMRS8wMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDE",
+            "Y2lzY29zcGFyazovL3VzL1BFT1BMRS8wMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDI"
+          ]
+        }
+      },
+      "PresenceResponse": {
+        "type": "object",
+        "description": "The presence results for a batch query.",
+        "required": [
+          "statusList"
+        ],
+        "properties": {
+          "statusList": {
+            "type": "array",
+            "description": "Presence results identified by the encoded Webex person ID in subject. An empty request produces an empty list.",
+            "items": {
+              "$ref": "#/components/schemas/PresenceStatus"
+            },
+            "example": [
+              {
+                "subject": "Y2lzY29zcGFyazovL3VzL1BFT1BMRS8wMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDE",
+                "status": "active",
+                "lastActivity": "2026-12-01T09:30:00Z"
+              },
+              {
+                "subject": "Y2lzY29zcGFyazovL3VzL1BFT1BMRS8wMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDI",
+                "status": "unknown"
+              }
+            ]
+          }
+        },
+        "example": {
+          "statusList": [
+            {
+              "subject": "Y2lzY29zcGFyazovL3VzL1BFT1BMRS8wMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDE",
+              "status": "active",
+              "lastActivity": "2026-12-01T09:30:00Z"
+            },
+            {
+              "subject": "Y2lzY29zcGFyazovL3VzL1BFT1BMRS8wMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDI",
+              "status": "unknown"
+            }
+          ]
+        }
+      },
+      "PresenceStatus": {
+        "type": "object",
+        "description": "A person's current presence, subject to visibility and privacy restrictions.",
+        "required": [
+          "subject"
+        ],
+        "properties": {
+          "subject": {
+            "type": "string",
+            "title": "Webex Person ID",
+            "description": "The encoded Webex person ID for this result, corresponding to an ID in the request's subjects array.",
+            "example": "Y2lzY29zcGFyazovL3VzL1BFT1BMRS8wMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDE"
+          },
+          "status": {
+            "type": "string",
+            "description": "Current presence status. unknown indicates that presence is unavailable or restricted. The field can be omitted when no status value is available.",
+            "enum": [
+              "active",
+              "call",
+              "DoNotDisturb",
+              "inactive",
+              "meeting",
+              "OutOfOffice",
+              "pending",
+              "presenting",
+              "unknown"
+            ],
+            "example": "active"
+          },
+          "lastActivity": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The most recent known activity timestamp, in RFC 3339 format. Omitted when unavailable; this is not the time this query was made.",
+            "example": "2026-12-01T09:30:00Z"
+          }
+        },
+        "example": {
+          "subject": "Y2lzY29zcGFyazovL3VzL1BFT1BMRS8wMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDE",
+          "status": "active",
+          "lastActivity": "2026-12-01T09:30:00Z"
+        }
+      },
       "RoomTab": {
         "type": "object",
         "required": [
@@ -20197,6 +20315,11 @@
             }
           }
         }
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "A Webex access token with at least one of spark:people_read, spark-admin:people_read, or spark:all. Presence authorization also applies."
       }
     },
     "parameters": {},
