@@ -8043,7 +8043,7 @@
         ],
         "summary": "List Overrides resource(s)",
         "description": "Retrieve a list of Overrides resource(s) in a given organization.\n Note: Returning array fields in the List (Get All) API response is deprecated. To retrieve the complete resource with all fields, please use the Get-by-ID API instead.",
-        "operationId": "getAllConfig_4",
+        "operationId": "getAllConfigOverrides",
         "parameters": [
           {
             "name": "orgid",
@@ -8106,7 +8106,8 @@
               "type": "boolean",
               "default": false,
               "example": false
-            }
+            },
+            "example": false
           }
         ],
         "responses": {
@@ -8124,13 +8125,14 @@
                   {
                     "organizationId": "f53c8b54-46ca-43f6-ba05-08426a46e23d",
                     "latestOverride": {
-                      "name": "Fire Drill",
-                      "startDateTime": "2022-05-26T14:30",
-                      "endDateTime": "2022-05-26T16:30",
-                      "workingHours": false
+                      "name": "Day for me",
+                      "startDateTime": "2022-05-26T00:00",
+                      "endDateTime": "2022-05-26T23:59",
+                      "workingHours": true,
+                      "type": "WORKING_HOURS"
                     },
                     "timezone": "America/New_York",
-                    "overridesCount": 2,
+                    "overridesCount": 1,
                     "name": "My Overrides",
                     "description": "My Overrides Desc",
                     "createdTime": 123456789,
@@ -8276,7 +8278,7 @@
         ],
         "summary": "Create a new Overrides resource",
         "description": "Create a new Overrides resource in a given organization.",
-        "operationId": "createConfig_6",
+        "operationId": "createConfigOverrides",
         "parameters": [
           {
             "name": "orgid",
@@ -8471,7 +8473,7 @@
         ],
         "summary": "Bulk save Overrides resource(s)",
         "description": "Create, Update or delete Overrides resource(s) in bulk in a given organization.",
-        "operationId": "saveAllConfig_5",
+        "operationId": "saveAllConfigOverrides",
         "parameters": [
           {
             "name": "orgid",
@@ -8666,7 +8668,7 @@
         ],
         "summary": "Get specific Overrides resource by ID",
         "description": "Retrieve an existing Overrides resource by ID in a given organization.",
-        "operationId": "getConfig_6",
+        "operationId": "getConfigOverrides",
         "parameters": [
           {
             "name": "orgid",
@@ -8834,7 +8836,7 @@
         ],
         "summary": "Update specific Overrides resource by ID",
         "description": "Update an existing Overrides resource by ID in a given organization.",
-        "operationId": "updateConfig_6",
+        "operationId": "updateConfigOverrides",
         "parameters": [
           {
             "name": "orgid",
@@ -9062,7 +9064,7 @@
         ],
         "summary": "Delete specific Overrides resource by ID",
         "description": "Delete an existing Overrides resource by ID in a given organization.",
-        "operationId": "deleteConfig_6",
+        "operationId": "deleteConfigOverrides",
         "parameters": [
           {
             "name": "orgid",
@@ -9250,7 +9252,7 @@
         ],
         "summary": "List references for a specific Overrides resource",
         "description": "Retrieve a list of all entities that have reference to an existing Overrides resource by ID in a given organization.",
-        "operationId": "getIncomingReferences_5",
+        "operationId": "getIncomingReferencesOverrides",
         "parameters": [
           {
             "name": "orgid",
@@ -9452,7 +9454,7 @@
         ],
         "summary": "List Overrides resource(s)",
         "description": "Retrieve a list of Overrides resource(s) in a given organization.\n Note: Returning array fields in the List (Get All) API response is deprecated. To retrieve the complete resource with all fields, please use the Get-by-ID API instead.",
-        "operationId": "getAllConfigWithMetaData_7",
+        "operationId": "getAllConfigWithMetaDataOverrides",
         "parameters": [
           {
             "name": "orgid",
@@ -9525,7 +9527,8 @@
               "type": "string",
               "default": "name",
               "example": "name"
-            }
+            },
+            "example": "name"
           },
           {
             "name": "includeLatestOverride",
@@ -9535,7 +9538,8 @@
               "type": "boolean",
               "default": false,
               "example": false
-            }
+            },
+            "example": false
           },
           {
             "name": "singleObjectResponse",
@@ -9545,7 +9549,8 @@
               "type": "boolean",
               "default": false,
               "example": false
-            }
+            },
+            "example": false
           }
         ],
         "responses": {
@@ -9560,9 +9565,24 @@
                   "data": [
                     {
                       "organizationId": "f53c8b54-46ca-43f6-ba05-08426a46e23d",
-                      "latestOverride": "string",
+                      "overrides": [
+                        {
+                          "name": "Day for me",
+                          "startDateTime": "2022-05-26T00:00",
+                          "endDateTime": "2022-05-26T23:59",
+                          "workingHours": true,
+                          "type": "WORKING_HOURS"
+                        }
+                      ],
+                      "latestOverride": {
+                        "name": "Day for me",
+                        "startDateTime": "2022-05-26T00:00",
+                        "endDateTime": "2022-05-26T23:59",
+                        "workingHours": true,
+                        "type": "WORKING_HOURS"
+                      },
                       "timezone": "America/New_York",
-                      "overridesCount": "string",
+                      "overridesCount": 1,
                       "name": "My Overrides",
                       "description": "My Overrides Desc",
                       "createdTime": 123456789,
@@ -22612,7 +22632,8 @@
               "type": "boolean",
               "default": false,
               "example": false
-            }
+            },
+            "example": false
           },
           {
             "name": "includeBusinessHoursName",
@@ -24474,7 +24495,8 @@
               "type": "boolean",
               "default": false,
               "example": false
-            }
+            },
+            "example": false
           },
           {
             "name": "includeBusinessHoursName",
@@ -25312,7 +25334,8 @@
               "type": "boolean",
               "default": false,
               "example": true
-            }
+            },
+            "example": true
           },
           {
             "name": "provisioningView",
@@ -25322,7 +25345,8 @@
               "type": "boolean",
               "default": false,
               "example": false
-            }
+            },
+            "example": false
           },
           {
             "name": "singleObjectResponse",
@@ -25332,7 +25356,8 @@
               "type": "boolean",
               "default": false,
               "example": false
-            }
+            },
+            "example": false
           },
           {
             "name": "includeAIMappingCount",
@@ -25340,8 +25365,10 @@
             "description": "If set to true, the API response will include the count of each AI feature mapped to the entity.",
             "schema": {
               "type": "boolean",
-              "default": false
-            }
+              "default": false,
+              "example": false
+            },
+            "example": false
           },
           {
             "name": "includeBusinessHoursName",
@@ -25877,7 +25904,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "example": "af9eecc5-0472-4549-9a83-2afdae0d4ba0"
           },
           {
             "name": "search",
@@ -25895,8 +25923,10 @@
             "description": "Defines the number of displayed page. The page number starts from 0.",
             "schema": {
               "type": "integer",
-              "default": 0
-            }
+              "default": 0,
+              "example": 0
+            },
+            "example": 0
           },
           {
             "name": "pageSize",
@@ -25904,8 +25934,10 @@
             "description": "Defines the number of items to be displayed on a page. If the number specified is more than allowed max page size, the API will automatically adjust the page size to the max page size.",
             "schema": {
               "type": "integer",
-              "default": 100
-            }
+              "default": 100,
+              "example": 100
+            },
+            "example": 100
           },
           {
             "name": "includeBusinessHoursName",
@@ -26084,7 +26116,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "example": "af9eecc5-0472-4549-9a83-2afdae0d4ba0"
           },
           {
             "name": "search",
@@ -26102,8 +26135,10 @@
             "description": "Defines the number of displayed page. The page number starts from 0.",
             "schema": {
               "type": "integer",
-              "default": 0
-            }
+              "default": 0,
+              "example": 0
+            },
+            "example": 0
           },
           {
             "name": "pageSize",
@@ -26111,8 +26146,10 @@
             "description": "Defines the number of items to be displayed on a page. If the number specified is more than allowed max page size, the API will automatically adjust the page size to the max page size.",
             "schema": {
               "type": "integer",
-              "default": 100
-            }
+              "default": 100,
+              "example": 100
+            },
+            "example": 100
           },
           {
             "name": "includeBusinessHoursName",
@@ -26291,7 +26328,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "example": "af9eecc5-0472-4549-9a83-2afdae0d4ba0"
           },
           {
             "name": "search",
@@ -26309,8 +26347,10 @@
             "description": "Defines the number of displayed page. The page number starts from 0.",
             "schema": {
               "type": "integer",
-              "default": 0
-            }
+              "default": 0,
+              "example": 0
+            },
+            "example": 0
           },
           {
             "name": "pageSize",
@@ -26318,8 +26358,10 @@
             "description": "Defines the number of items to be displayed on a page. If the number specified is more than allowed max page size, the API will automatically adjust the page size to the max page size.",
             "schema": {
               "type": "integer",
-              "default": 100
-            }
+              "default": 100,
+              "example": 100
+            },
+            "example": 100
           },
           {
             "name": "includeBusinessHoursName",
@@ -26725,7 +26767,8 @@
               "type": "boolean",
               "default": false,
               "example": false
-            }
+            },
+            "example": false
           },
           {
             "name": "includeBusinessHoursName",
@@ -27230,7 +27273,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "Successfully reassigned agents.",
             "content": {
               "*/*": {
                 "schema": {
@@ -87533,12 +87576,21 @@
             "minLength": 1
           },
           "latestOverride": {
-            "$ref": "#/components/schemas/OverrideDTO"
+            "$ref": "#/components/schemas/OverrideDTO",
+            "description": "Latest Override.",
+            "example": {
+              "name": "Day for me",
+              "startDateTime": "2022-05-26T00:00",
+              "endDateTime": "2022-05-26T23:59",
+              "workingHours": true,
+              "type": "WORKING_HOURS"
+            }
           },
           "overridesCount": {
             "type": "integer",
             "format": "int64",
-            "description": "Number of overrides configured for this resource."
+            "description": "Number of overrides configured for this resource.",
+            "example": 1
           },
           "createdTime": {
             "type": "integer",
@@ -87556,6 +87608,7 @@
       },
       "OverrideDTO": {
         "type": "object",
+        "description": "Latest Override.",
         "properties": {
           "name": {
             "type": "string",
@@ -87571,6 +87624,16 @@
           },
           "workingHours": {
             "type": "boolean"
+          },
+          "type": {
+            "type": "string",
+            "description": "Tri-state override type used when wxcc_queue_business_hours is enabled.",
+            "enum": [
+              "WORKING_HOURS",
+              "NON_WORKING_HOURS",
+              "UNSELECTED"
+            ],
+            "example": "WORKING_HOURS"
           },
           "frequency": {
             "type": "string",
@@ -87589,10 +87652,18 @@
         "required": [
           "name",
           "workingHours"
-        ]
+        ],
+        "example": {
+          "name": "Day for me",
+          "startDateTime": "2022-05-26T00:00",
+          "endDateTime": "2022-05-26T23:59",
+          "workingHours": true,
+          "type": "WORKING_HOURS"
+        }
       },
       "OverridesDTO": {
         "type": "object",
+        "description": "Overrides configuration.",
         "properties": {
           "organizationId": {
             "type": "string",
@@ -87638,40 +87709,43 @@
           "overrides": {
             "type": "array",
             "description": "Work hours to be overridden",
-            "example": {
-              "name": "My Overrides",
-              "description": "My Overrides Desc",
-              "timezone": "America/New_York",
-              "overrides": [
-                {
-                  "name": "Day for me",
-                  "startDateTime": "2022-05-26T00:00",
-                  "endDateTime": "2022-05-26T23:59",
-                  "workingHours": true
-                },
-                {
-                  "name": "Fire Drill",
-                  "startDateTime": "2022-05-26T14:30",
-                  "endDateTime": "2022-05-26T16:30",
-                  "workingHours": false
-                }
-              ],
-              "id": "93912f11-6017-404b-bf14-5331890b1797",
-              "organizationId": "f53c8b54-46ca-43f6-ba05-08426a46e23d",
-              "createdTime": 1628231177000,
-              "lastUpdatedTime": 1628231177000
-            },
+            "example": [
+              {
+                "name": "Day for me",
+                "startDateTime": "2022-05-26T00:00",
+                "endDateTime": "2022-05-26T23:59",
+                "workingHours": true,
+                "type": "WORKING_HOURS"
+              },
+              {
+                "name": "Fire Drill",
+                "startDateTime": "2022-05-26T14:30",
+                "endDateTime": "2022-05-26T16:30",
+                "workingHours": false,
+                "type": "NON_WORKING_HOURS"
+              }
+            ],
             "items": {
               "$ref": "#/components/schemas/OverrideDTO"
             },
             "minItems": 1
           },
           "latestOverride": {
-            "$ref": "#/components/schemas/OverrideDTO"
+            "$ref": "#/components/schemas/OverrideDTO",
+            "description": "Latest Override.",
+            "example": {
+              "name": "Day for me",
+              "startDateTime": "2022-05-26T00:00",
+              "endDateTime": "2022-05-26T23:59",
+              "workingHours": true,
+              "type": "WORKING_HOURS"
+            }
           },
           "overridesCount": {
             "type": "integer",
-            "format": "int64"
+            "format": "int64",
+            "description": "Overrides Count.",
+            "example": 1
           },
           "createdTime": {
             "type": "integer",
@@ -91052,7 +91126,7 @@
           "overflowNumber": {
             "type": "string",
             "description": "The destination phone number to which the system distributes the customer calls when they exceed the Maximum Time in Queue that you have set in the routing strategy.\nThis setting is applicable only for the Telephony channel type and it is optional.",
-            "example": "1245677"
+            "example": "001245677"
           },
           "vendorId": {
             "type": "string",
@@ -91137,7 +91211,11 @@
           },
           "assistantSkill": {
             "$ref": "#/components/schemas/AssistantSkillMappingDTO",
-            "description": "Assistant Skill."
+            "description": "Assistant Skill.",
+            "example": {
+              "assistantSkillId": "af9eecc5-0472-4549-9a83-2afdae0d4ba0",
+              "assistantSkillUpdatedTime": 1617536244000
+            }
           },
           "systemDefault": {
             "type": "boolean",
@@ -91190,11 +91268,24 @@
           },
           "personalizedAIRouting": {
             "$ref": "#/components/schemas/QueuePersonalizedAIRoutingDTO",
-            "description": "Personalized AI Routing configuration for this queue. Controls AI-based intelligent routing to optimize agent selection based on ML predictions. When enabled, contacts are routed to agents predicted to have the best outcome based on configured KPIs. Requires 'personalized-ai-routing' permission and feature flag enablement. See QueuePersonalizedAIRoutingDTO for state transition requirements."
+            "description": "Personalized AI Routing configuration for this queue. Controls AI-based intelligent routing to optimize agent selection based on ML predictions. When enabled, contacts are routed to agents predicted to have the best outcome based on configured KPIs. Requires 'personalized-ai-routing' permission and feature flag enablement. See QueuePersonalizedAIRoutingDTO for state transition requirements.",
+            "example": {
+              "aiRoutingMode": "EVALUATION",
+              "aiRoutingKPIId": "63beec53-8a61-489f-afc6-bb03c8c73834",
+              "evaluationModeStartTime": 1730269619000
+            }
           },
           "pauseAndResume": {
             "$ref": "#/components/schemas/QueuePauseAndResumeDTO",
-            "description": "Pause and resume configuration for EMAIL and SOCIAL channels only"
+            "description": "Pause and resume configuration for EMAIL and SOCIAL channels only",
+            "example": {
+              "enabled": true,
+              "pauseTimeout": {
+                "days": 1,
+                "hours": 2,
+                "minutes": 30
+              }
+            }
           },
           "wrapUpSummariesTemplateId": {
             "type": "string",
@@ -91231,7 +91322,7 @@
       },
       "ContactServiceQueueDTO": {
         "type": "object",
-        "description": "Contact Service Queue schema.",
+        "description": "Contact service queue configuration.",
         "properties": {
           "organizationId": {
             "type": "string",
@@ -91410,7 +91501,7 @@
           "overflowNumber": {
             "type": "string",
             "description": "The destination phone number to which the system distributes the customer calls when they exceed the Maximum Time in Queue that you have set in the routing strategy.\nThis setting is applicable only for the Telephony channel type and it is optional.",
-            "example": "1245677"
+            "example": "001245677"
           },
           "vendorId": {
             "type": "string",
@@ -91495,7 +91586,11 @@
           },
           "assistantSkill": {
             "$ref": "#/components/schemas/AssistantSkillMappingDTO",
-            "description": "Assistant Skill."
+            "description": "Assistant Skill.",
+            "example": {
+              "assistantSkillId": "af9eecc5-0472-4549-9a83-2afdae0d4ba0",
+              "assistantSkillUpdatedTime": 1617536244000
+            }
           },
           "systemDefault": {
             "type": "boolean",
@@ -91548,11 +91643,24 @@
           },
           "personalizedAIRouting": {
             "$ref": "#/components/schemas/QueuePersonalizedAIRoutingDTO",
-            "description": "Personalized AI Routing configuration for this queue. Controls AI-based intelligent routing to optimize agent selection based on ML predictions. When enabled, contacts are routed to agents predicted to have the best outcome based on configured KPIs. Requires 'personalized-ai-routing' permission and feature flag enablement. See QueuePersonalizedAIRoutingDTO for state transition requirements."
+            "description": "Personalized AI Routing configuration for this queue. Controls AI-based intelligent routing to optimize agent selection based on ML predictions. When enabled, contacts are routed to agents predicted to have the best outcome based on configured KPIs. Requires 'personalized-ai-routing' permission and feature flag enablement. See QueuePersonalizedAIRoutingDTO for state transition requirements.",
+            "example": {
+              "aiRoutingMode": "EVALUATION",
+              "aiRoutingKPIId": "63beec53-8a61-489f-afc6-bb03c8c73834",
+              "evaluationModeStartTime": 1730269619000
+            }
           },
           "pauseAndResume": {
             "$ref": "#/components/schemas/QueuePauseAndResumeDTO",
-            "description": "Pause and resume configuration for EMAIL and SOCIAL channels only"
+            "description": "Pause and resume configuration for EMAIL and SOCIAL channels only",
+            "example": {
+              "enabled": true,
+              "pauseTimeout": {
+                "days": 1,
+                "hours": 2,
+                "minutes": 30
+              }
+            }
           },
           "wrapUpSummariesTemplateId": {
             "type": "string",
@@ -91586,7 +91694,35 @@
           "queueType",
           "routingType",
           "serviceLevelThreshold"
-        ]
+        ],
+        "example": {
+          "id": "93912f11-6017-404b-bf14-5331890b1797",
+          "name": "SupportQueue",
+          "description": "Queue for support calls",
+          "queueType": "INBOUND",
+          "channelType": "TELEPHONY",
+          "routingType": "SKILLS_BASED",
+          "queueRoutingType": "TEAM_BASED",
+          "active": true,
+          "checkAgentAvailability": true,
+          "serviceLevelThreshold": 60,
+          "businessHoursId": "de305d54-75b4-431b-adb2-eb6b9e546014",
+          "businessHoursName": "Default Business Hours",
+          "maxActiveContacts": 5,
+          "maxTimeInQueue": 7200,
+          "timezone": "America/New_York",
+          "callDistributionGroups": [
+            {
+              "agentGroups": [
+                {
+                  "teamId": "76cf35bc-12df-49ef-88e1-c86226d8a645"
+                }
+              ],
+              "order": 1,
+              "duration": 0
+            }
+          ]
+        }
       },
       "QueueSkillRequirementDTO": {
         "type": "object",
