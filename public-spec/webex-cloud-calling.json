@@ -2875,7 +2875,7 @@
       "get": {
         "summary": "List AI Receptionists",
         "operationId": "listAiReceptionists",
-        "description": "Get list of AI Receptionists.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls to people or services. These APIs let administrators manage AI receptionist resources across organizations and locations.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+        "description": "Get list of AI Receptionists.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls to people or services. These APIs let administrators manage AI receptionist resources across organizations and locations.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -3051,7 +3051,7 @@
       "post": {
         "summary": "Validate Country for AI Receptionist",
         "operationId": "validateAiReceptionistCountry",
-        "description": "Validates if country passed in the request supports AI Receptionist.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+        "description": "Validates if country passed in the request supports AI Receptionist.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -3140,7 +3140,7 @@
       "get": {
         "summary": "List AI Receptionist Templates",
         "operationId": "listAiReceptionistTemplates",
-        "description": "Get AI Receptionist template list.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. Templates help standardize greetings, goals, and guidelines.\n\nReturns all templates in a single response.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+        "description": "Get AI Receptionist template list.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. Templates help standardize greetings, goals, and guidelines.\n\nReturns all templates in a single response.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -3231,7 +3231,7 @@
       "get": {
         "summary": "Get AI Receptionist Template Details",
         "operationId": "getAiReceptionistTemplate",
-        "description": "Get AI Receptionist template details.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. Use templates to define goals, messages, and guidelines.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+        "description": "Get AI Receptionist template details.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. Use templates to define goals, messages, and guidelines.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -3333,7 +3333,7 @@
       "post": {
         "summary": "Validate AI Receptionist",
         "operationId": "validateAiReceptionist",
-        "description": "Validates AI Receptionist name at location level and max limit at org level.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+        "description": "Validates AI Receptionist name at location level and max limit at org level.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -3433,7 +3433,7 @@
       "get": {
         "summary": "List Available Numbers for AI Receptionist",
         "operationId": "listAiReceptionistAvailableNumbers",
-        "description": "List and search numbers that can be assigned as AI Receptionist number.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. Numbers listed here can be assigned to an AI receptionist at a location.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+        "description": "List and search numbers that can be assigned as AI Receptionist number.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. Numbers listed here can be assigned to an AI receptionist at a location.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -3581,7 +3581,7 @@
       "post": {
         "summary": "Create an AI Receptionist",
         "operationId": "createAiReceptionist",
-        "description": "Create a new AI Receptionist for a location.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls to people or services.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+        "description": "Create a new AI Receptionist for a location.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls to people or services.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -3685,7 +3685,7 @@
       "get": {
         "summary": "Get AI Receptionist Details",
         "operationId": "getAiReceptionist",
-        "description": "Get AI Receptionist details.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls to people or services.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+        "description": "Get AI Receptionist details.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls to people or services.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -3789,7 +3789,7 @@
       "put": {
         "summary": "Update an AI Receptionist",
         "operationId": "updateAiReceptionist",
-        "description": "Update an AI Receptionist.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls to people or services.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+        "description": "Update an AI Receptionist.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls to people or services.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -3896,7 +3896,7 @@
       "delete": {
         "summary": "Delete an AI Receptionist",
         "operationId": "deleteAiReceptionist",
-        "description": "Delete an AI Receptionist.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls to people or services.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+        "description": "Delete an AI Receptionist.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls to people or services.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -3995,7 +3995,7 @@
       "get": {
         "summary": "Get AI Receptionist Voices",
         "operationId": "getAiReceptionistVoices",
-        "description": "Get list of available AI Receptionist voices.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. This API returns the available voice options that can be configured for an AI Receptionist. The response returns all available engines and voices; no pagination is required.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+        "description": "Get list of available AI Receptionist voices.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. This API returns the available voice options that can be configured for an AI Receptionist. The response returns all available engines and voices; no pagination is required.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -4117,7 +4117,7 @@
       "get": {
         "summary": "List AI Receptionist Intents",
         "operationId": "listAiReceptionistIntents",
-        "description": "Get list of AI Receptionist Intents.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. Intents represent call-handling behaviors such as transfers.\n\nReturns all intents in a single response.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+        "description": "Get list of AI Receptionist Intents.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. Intents represent call-handling behaviors such as transfers.\n\nReturns all intents in a single response.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -4235,7 +4235,7 @@
       "post": {
         "summary": "Create AI Receptionist Intent",
         "operationId": "createAiReceptionistIntent",
-        "description": "Create a new AI Receptionist Intent.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. Intents represent call-handling behaviors such as transfers.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+        "description": "Create a new AI Receptionist Intent.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. Intents represent call-handling behaviors such as transfers.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -4363,7 +4363,7 @@
       "get": {
         "summary": "Get AI Receptionist Intent",
         "operationId": "getAiReceptionistIntent",
-        "description": "Get details of a specific AI Receptionist Intent.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. Intents represent call-handling behaviors such as transfers.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+        "description": "Get details of a specific AI Receptionist Intent.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. Intents represent call-handling behaviors such as transfers.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -4490,7 +4490,7 @@
       "put": {
         "summary": "Modify AI Receptionist Intent",
         "operationId": "modifyAiReceptionistIntent",
-        "description": "Modify an existing AI Receptionist Intent.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. Intents represent call-handling behaviors such as transfers.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+        "description": "Modify an existing AI Receptionist Intent.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. Intents represent call-handling behaviors such as transfers.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -4618,7 +4618,7 @@
       "delete": {
         "summary": "Delete AI Receptionist Intent",
         "operationId": "deleteAiReceptionistIntent",
-        "description": "Delete an AI Receptionist Intent.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. Intents represent call-handling behaviors such as transfers.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+        "description": "Delete an AI Receptionist Intent.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. Intents represent call-handling behaviors such as transfers.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -4729,7 +4729,7 @@
       "get": {
         "summary": "List Knowledge Bases",
         "operationId": "listKnowledgeBases",
-        "description": "Get list of Knowledge Bases for an organization.\n\nKnowledge Bases are repositories of information that AI Receptionists use to answer caller queries. This API returns all knowledge bases available in the organization.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+        "description": "Get list of Knowledge Bases for an organization.\n\nKnowledge Bases are repositories of information that AI Receptionists use to answer caller queries. This API returns all knowledge bases available in the organization.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -4862,7 +4862,7 @@
       "post": {
         "summary": "Create a Knowledge Base",
         "operationId": "createKnowledgeBase",
-        "description": "Create a new Knowledge Base for an organization.\n\nKnowledge Bases are repositories of information that AI Receptionists use to answer caller queries.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+        "description": "Create a new Knowledge Base for an organization.\n\nKnowledge Bases are repositories of information that AI Receptionists use to answer caller queries.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -4960,7 +4960,7 @@
       "get": {
         "summary": "Get Knowledge Base Details",
         "operationId": "getKnowledgeBase",
-        "description": "Get details of a specific Knowledge Base.\n\nKnowledge Bases are repositories of information that AI Receptionists use to answer caller queries.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+        "description": "Get details of a specific Knowledge Base.\n\nKnowledge Bases are repositories of information that AI Receptionists use to answer caller queries.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -5069,7 +5069,7 @@
       "put": {
         "summary": "Modify a Knowledge Base",
         "operationId": "updateKnowledgeBase",
-        "description": "Modify an existing Knowledge Base.\n\nKnowledge Bases are repositories of information that AI Receptionists use to answer caller queries.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+        "description": "Modify an existing Knowledge Base.\n\nKnowledge Bases are repositories of information that AI Receptionists use to answer caller queries.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -5167,7 +5167,7 @@
       "delete": {
         "summary": "Delete a Knowledge Base",
         "operationId": "deleteKnowledgeBase",
-        "description": "Delete a Knowledge Base.\n\nKnowledge Bases are repositories of information that AI Receptionists use to answer caller queries.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+        "description": "Delete a Knowledge Base.\n\nKnowledge Bases are repositories of information that AI Receptionists use to answer caller queries.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -5253,7 +5253,7 @@
       "get": {
         "summary": "List Knowledge Base Documents",
         "operationId": "listKnowledgeBaseDocuments",
-        "description": "Get list of documents in a Knowledge Base.\n\nDocuments are files uploaded to a Knowledge Base that AI Receptionists use to answer caller queries.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+        "description": "Get list of documents in a Knowledge Base.\n\nDocuments are files uploaded to a Knowledge Base that AI Receptionists use to answer caller queries.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -5382,7 +5382,7 @@
       "post": {
         "summary": "Create Knowledge Base Document",
         "operationId": "createKnowledgeBaseDocument",
-        "description": "Create a new document in a Knowledge Base.\n\nDocuments are content entries in a Knowledge Base that AI Receptionists use to answer caller queries. A document can be an article (text content entered directly) or a URL (a website that is crawled and synchronized automatically). Set `knowledgeType` to `article` or `url` to choose the type. Use the Upload Knowledge Base Document API to add a file.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+        "description": "Create a new document in a Knowledge Base.\n\nDocuments are content entries in a Knowledge Base that AI Receptionists use to answer caller queries. A document can be an article (text content entered directly) or a URL (a website that is crawled and synchronized automatically). Set `knowledgeType` to `article` or `url` to choose the type. Use the Upload Knowledge Base Document API to add a file.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -5495,7 +5495,7 @@
       "post": {
         "summary": "Upload Knowledge Base Document",
         "operationId": "uploadKnowledgeBaseDocument",
-        "description": "Upload a document to a Knowledge Base.\n\nDocuments are files uploaded to a Knowledge Base that AI Receptionists use to answer caller queries. Supported file types include PDF, TXT, DOCX, XLSX, XLS, and CSV.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\n**WARNING:** This API is not callable using the developer portal web interface due to the lack of support for multipart POST. This API can be utilized using other tools that support multipart POST, such as Postman.",
+        "description": "Upload a document to a Knowledge Base.\n\nDocuments are files uploaded to a Knowledge Base that AI Receptionists use to answer caller queries. Supported file types include PDF, TXT, DOCX, XLSX, XLS, and CSV.\n\n**Authentication:** Integration and service app tokens are not supported.\n\n**WARNING:** This API is not callable using the developer portal web interface due to the lack of support for multipart POST. This API can be utilized using other tools that support multipart POST, such as Postman.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -5606,7 +5606,7 @@
       "get": {
         "summary": "Get Knowledge Base Document Details",
         "operationId": "getKnowledgeBaseDocument",
-        "description": "Get details of a specific document in a Knowledge Base.\n\nDocuments are content entries in a Knowledge Base that AI Receptionists use to answer caller queries. This API returns document metadata including name, content, status, and timestamps.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+        "description": "Get details of a specific document in a Knowledge Base.\n\nDocuments are content entries in a Knowledge Base that AI Receptionists use to answer caller queries. This API returns document metadata including name, content, status, and timestamps.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -5692,7 +5692,7 @@
       "put": {
         "summary": "Modify Knowledge Base Document",
         "operationId": "updateKnowledgeBaseDocument",
-        "description": "Modify a document in a Knowledge Base.\n\nDocuments are content entries in a Knowledge Base that AI Receptionists use to answer caller queries. This API allows updating the name, description and content of an existing article document, or the website URL and crawl settings of an existing URL document. A URL document can be modified only when it is not queued, syncing or being processed.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+        "description": "Modify a document in a Knowledge Base.\n\nDocuments are content entries in a Knowledge Base that AI Receptionists use to answer caller queries. This API allows updating the name, description and content of an existing article document, or the website URL and crawl settings of an existing URL document. A URL document can be modified only when it is not queued, syncing or being processed.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -5801,7 +5801,7 @@
       "delete": {
         "summary": "Delete Knowledge Base Document",
         "operationId": "deleteKnowledgeBaseDocument",
-        "description": "Delete a document from a Knowledge Base.\n\nDocuments are files uploaded to a Knowledge Base that AI Receptionists use to answer caller queries.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+        "description": "Delete a document from a Knowledge Base.\n\nDocuments are files uploaded to a Knowledge Base that AI Receptionists use to answer caller queries.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -5899,7 +5899,7 @@
       "post": {
         "summary": "Download Knowledge Base Document",
         "operationId": "downloadKnowledgeBaseDocument",
-        "description": "Download a document from a Knowledge Base.\n\nDocuments are files uploaded to a Knowledge Base that AI Receptionists use to answer caller queries. The response contains the file content with appropriate Content-Type and Content-Disposition headers.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.\n\n**WARNING:** This API is not callable using the developer portal web interface due to the lack of support for binary file downloads. This API can be utilized using other tools that support binary responses, such as Postman or curl.",
+        "description": "Download a document from a Knowledge Base.\n\nDocuments are files uploaded to a Knowledge Base that AI Receptionists use to answer caller queries. The response contains the file content with appropriate Content-Type and Content-Disposition headers.\n\n**Authentication:** Integration and service app tokens are not supported.\n\n**WARNING:** This API is not callable using the developer portal web interface due to the lack of support for binary file downloads. This API can be utilized using other tools that support binary responses, such as Postman or curl.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -6025,7 +6025,7 @@
       "post": {
         "summary": "Validate Knowledge Base Document Website URL",
         "operationId": "validateKnowledgeBaseDocumentWebsiteUrl",
-        "description": "Validate that a website URL is secure and can be crawled before using it in a knowledge base document.\n\nAI Receptionist for Webex Calling with Knowledge Base URL Scraping allows administrators to pre-validate website URLs before adding them as knowledge base documents. The AI Receptionist uses crawled website content to answer caller questions, so URL validation ensures the target site is reachable, uses HTTPS, and passes Cisco Secure Access domain verification.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+        "description": "Validate that a website URL is secure and can be crawled before using it in a knowledge base document.\n\nAI Receptionist for Webex Calling with Knowledge Base URL Scraping allows administrators to pre-validate website URLs before adding them as knowledge base documents. The AI Receptionist uses crawled website content to answer caller questions, so URL validation ensures the target site is reachable, uses HTTPS, and passes Cisco Secure Access domain verification.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -6161,7 +6161,7 @@
       "get": {
         "summary": "Get URL Document Sync Histories",
         "operationId": "getKnowledgeBaseUrlDocumentSyncHistories",
-        "description": "Get the last 10 synchronization attempts for a knowledge base URL document.\n\nAI Receptionist for Webex Calling with Knowledge Base URL Scraping periodically crawls website URLs to keep knowledge base content current. Synchronization history records the processing outcome, timing, and any available change summary for each crawl attempt, allowing administrators to monitor content freshness and diagnose synchronization failures.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+        "description": "Get the last 10 synchronization attempts for a knowledge base URL document.\n\nAI Receptionist for Webex Calling with Knowledge Base URL Scraping periodically crawls website URLs to keep knowledge base content current. Synchronization history records the processing outcome, timing, and any available change summary for each crawl attempt, allowing administrators to monitor content freshness and diagnose synchronization failures.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -6266,7 +6266,7 @@
       "post": {
         "summary": "Trigger Manual Sync for Website Document",
         "operationId": "manualSyncDocument",
-        "description": "Manually trigger synchronization for a website (URL) document to refresh its content. This API is used to manually crawl and update the content from the specified website URL.\n\nAI Receptionist knowledge-base documents store information that the AI Receptionist uses to answer caller questions. Documents can be articles (text content), files (uploaded documents), or URLs (websites that are automatically crawled and synchronized).\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+        "description": "Manually trigger synchronization for a website (URL) document to refresh its content. This API is used to manually crawl and update the content from the specified website URL.\n\nAI Receptionist knowledge-base documents store information that the AI Receptionist uses to answer caller questions. Documents can be articles (text content), files (uploaded documents), or URLs (websites that are automatically crawled and synchronized).\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -6344,7 +6344,7 @@
       "get": {
         "summary": "Get Knowledge Base Disclaimer Details",
         "operationId": "getKnowledgeBaseDisclaimers",
-        "description": "Get the customer disclaimer acknowledgment details for knowledge base general and website (URL) documents.\n\nAI Receptionist knowledge-base documents store information that the AI Receptionist uses to answer caller questions. Before any general or website (URL) source documents are created, an administrator must accept the corresponding disclaimer. This API returns the current acknowledgment state for each source type.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+        "description": "Get the customer disclaimer acknowledgment details for knowledge base general and website (URL) documents.\n\nAI Receptionist knowledge-base documents store information that the AI Receptionist uses to answer caller questions. Before any general or website (URL) source documents are created, an administrator must accept the corresponding disclaimer. This API returns the current acknowledgment state for each source type.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -6390,7 +6390,7 @@
       "post": {
         "summary": "Accept Knowledge Base Disclaimer",
         "operationId": "acceptKnowledgeBaseDisclaimer",
-        "description": "Accept the customer disclaimer for knowledge base general or website (URL) documents.\n\nAI Receptionist knowledge-base documents store information that the AI Receptionist uses to answer caller questions. Before any general or website (URL) source documents are created, an administrator must accept the corresponding disclaimer by specifying the disclaimer type.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+        "description": "Accept the customer disclaimer for knowledge base general or website (URL) documents.\n\nAI Receptionist knowledge-base documents store information that the AI Receptionist uses to answer caller questions. Before any general or website (URL) source documents are created, an administrator must accept the corresponding disclaimer by specifying the disclaimer type.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -6447,7 +6447,7 @@
       "get": {
         "summary": "Get Call Recording Settings for an AI Receptionist",
         "operationId": "getCallRecordingSettingsForAnAIReceptionist",
-        "description": "Retrieve Call Recording settings for an AI Receptionist.\n\nThe Call Recording feature provides a hosted mechanism to record the calls placed and received on the Carrier platform for replay and archival. This feature is helpful for quality assurance, security, training, and more.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+        "description": "Retrieve Call Recording settings for an AI Receptionist.\n\nThe Call Recording feature provides a hosted mechanism to record the calls placed and received on the Carrier platform for replay and archival. This feature is helpful for quality assurance, security, training, and more.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -6562,7 +6562,7 @@
       "put": {
         "summary": "Update Call Recording Settings for an AI Receptionist",
         "operationId": "updateCallRecordingSettingsForAnAIReceptionist",
-        "description": "Update Call Recording settings for an AI Receptionist.\n\nThe Call Recording feature provides a hosted mechanism to record the calls placed and received on the Carrier platform for replay and archival. This feature is helpful for quality assurance, security, training, and more.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+        "description": "Update Call Recording settings for an AI Receptionist.\n\nThe Call Recording feature provides a hosted mechanism to record the calls placed and received on the Carrier platform for replay and archival. This feature is helpful for quality assurance, security, training, and more.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -6679,7 +6679,7 @@
       "get": {
         "summary": "Get AI Receptionist Session Limit",
         "operationId": "getAiReceptionistSessionLimit",
-        "description": "Get AI Receptionist session limit configuration.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls to people or services. Session limit controls the maximum duration of AI Receptionist calls.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+        "description": "Get AI Receptionist session limit configuration.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls to people or services. Session limit controls the maximum duration of AI Receptionist calls.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
@@ -6796,7 +6796,7 @@
       "put": {
         "summary": "Modify AI Receptionist Session Limit",
         "operationId": "modifyAiReceptionistSessionLimit",
-        "description": "Modify AI Receptionist session limit configuration.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls to people or services. Session limit controls the maximum duration of AI Receptionist calls.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+        "description": "Modify AI Receptionist session limit configuration.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls to people or services. Session limit controls the maximum duration of AI Receptionist calls.\n\n**Authentication:** Integration and service app tokens are not supported.",
         "tags": [
           "AI Receptionist for Webex Calling",
           "AI Receptionist"
