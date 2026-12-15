@@ -49102,10 +49102,10 @@
           {
             "name": "include",
             "in": "query",
-            "description": "Fetch array fields on demand only. Supported array fields are enumSkillValues.",
+            "description": "Comma-separated array fields to include in the Get All response. Supported field: enumSkillValues.",
             "schema": {
               "type": "string",
-              "example": "userIds"
+              "example": "enumSkillValues"
             }
           }
         ],
@@ -97065,7 +97065,7 @@
               "Text",
               "enum"
             ],
-            "example": "BOOLEAN"
+            "example": "Boolean"
           },
           "systemDefault": {
             "type": "boolean",
