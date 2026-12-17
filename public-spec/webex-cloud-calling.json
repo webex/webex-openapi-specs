@@ -141613,6 +141613,16 @@
                           "devicePlatform": "cisco"
                         }
                       ],
+                      "dimensions": {
+                        "width": 500,
+                        "length": 400,
+                        "height": 250
+                      },
+                      "dataSources": {
+                        "capacity": "ai",
+                        "type": "admin",
+                        "dimensions": "ai"
+                      },
                       "capabilities": {
                         "occupancyDetection": {
                           "supported": true,
@@ -141785,6 +141795,9 @@
                 "meetingRoom",
                 "open",
                 "desk",
+                "trainingRoom",
+                "auditorium",
+                "homeOffice",
                 "other"
               ]
             }
@@ -142183,6 +142196,16 @@
                       "devicePlatform": "cisco"
                     }
                   ],
+                  "dimensions": {
+                    "width": 500,
+                    "length": 400,
+                    "height": 250
+                  },
+                  "dataSources": {
+                    "capacity": "ai",
+                    "type": "admin",
+                    "dimensions": "ai"
+                  },
                   "capabilities": {
                     "occupancyDetection": {
                       "supported": true,
@@ -142394,7 +142417,7 @@
         },
         "summary": "Update a Workspace",
         "operationId": "updateWorkspace",
-        "description": "Updates details for a workspace by ID.\n\nSpecify the workspace ID in the `workspaceId` parameter in the URI. Include all details for the workspace that are present in a [GET request for the workspace details](/docs/api/v1/workspaces/get-workspace-details). Not including the optional `capacity`, `type` or `notes` fields will result in the fields no longer being defined for the workspace. A `locationId` must be provided when the `floorId` is set. The `locationId`, `workspaceLocationId`, `floorId`, `supportedDevices`, `calendar` and `calling` fields do not change when omitted from the update request.\n\n* Information for Webex Calling fields may be found here: [locations](/docs/api/v1/locations/list-locations) and [available numbers](/docs/api/v1/numbers/get-phone-numbers-for-an-organization-with-given-criterias).\n\n* Updating the `calling` parameter is only supported if the existing `calling` type is `freeCalling`, `none`, `thirdPartySipCalling` or `webexCalling`.\n\n* Updating the `calling` parameter to `none`, `thirdPartySipCalling` or `webexCalling` is not supported if the workspace contains any devices.\n\n* The `locationId` and `supportedDevices` fields cannot be changed once configured.\n\n* When updating `webexCalling` information on a workspace that is not hot desk only, a `locationId` and either a `phoneNumber` or `extension` or both is required. Furthermore, the `licenses` field can be set with a list of Webex Calling license IDs, if desired. If multiple license IDs are provided, the oldest suitable one will be applied. If a previously applied license ID is omitted, it will be replaced with one from the list provided. If the `licenses` field is omitted, the current calling license will be retained.\n\n* When specifying a hot desk only license on a hot desk only workspace, `deviceHostedMeetingsEnabled`, and `calendar` services are not supported and will be automatically disabled. In addition to this, the `phoneNumber` and `extension` will be removed from the workspace. Attempting to enable any of these services, or provide a `phoneNumber` or `extension` will result in an error. The `calling` type for these requests is `webexCalling`.\n\n* Enabling Enhanced AI requires a Webex Calling Professional workspace. Set `enhancedAI.enabled` to `true` to enable it. Providing `enhancedAI.license` replaces the currently applied Enhanced AI license with the specified license. If `license` is omitted, the existing Enhanced AI license is retained; if none is applied, a license is automatically selected from the oldest suitable subscription with available capacity. The request fails if no suitable license is available. Set `enhancedAI.enabled` to `false` to disable Enhanced AI and remove its license. Omitting `enhancedAI` leaves the current Enhanced AI configuration unchanged.",
+        "description": "Updates details for a workspace by ID.\n\nSpecify the workspace ID in the `workspaceId` parameter in the URI. Include all details for the workspace that are present in a [GET request for the workspace details](/docs/api/v1/workspaces/get-workspace-details). Not including the optional `capacity`, `type` or `notes` fields will result in the fields no longer being defined for the workspace. A `locationId` must be provided when the `floorId` is set. The `locationId`, `workspaceLocationId`, `floorId`, `supportedDevices`, `calendar`, `calling` and `dimensions` fields do not change when omitted from the update request.\n\n* Information for Webex Calling fields may be found here: [locations](/docs/api/v1/locations/list-locations) and [available numbers](/docs/api/v1/numbers/get-phone-numbers-for-an-organization-with-given-criterias).\n\n* Updating the `calling` parameter is only supported if the existing `calling` type is `freeCalling`, `none`, `thirdPartySipCalling` or `webexCalling`.\n\n* Updating the `calling` parameter to `none`, `thirdPartySipCalling` or `webexCalling` is not supported if the workspace contains any devices.\n\n* The `locationId` and `supportedDevices` fields cannot be changed once configured.\n\n* When updating `webexCalling` information on a workspace that is not hot desk only, a `locationId` and either a `phoneNumber` or `extension` or both is required. Furthermore, the `licenses` field can be set with a list of Webex Calling license IDs, if desired. If multiple license IDs are provided, the oldest suitable one will be applied. If a previously applied license ID is omitted, it will be replaced with one from the list provided. If the `licenses` field is omitted, the current calling license will be retained.\n\n* When specifying a hot desk only license on a hot desk only workspace, `deviceHostedMeetingsEnabled`, and `calendar` services are not supported and will be automatically disabled. In addition to this, the `phoneNumber` and `extension` will be removed from the workspace. Attempting to enable any of these services, or provide a `phoneNumber` or `extension` will result in an error. The `calling` type for these requests is `webexCalling`.\n\n* Enabling Enhanced AI requires a Webex Calling Professional workspace. Set `enhancedAI.enabled` to `true` to enable it. Providing `enhancedAI.license` replaces the currently applied Enhanced AI license with the specified license. If `license` is omitted, the existing Enhanced AI license is retained; if none is applied, a license is automatically selected from the oldest suitable subscription with available capacity. The request fails if no suitable license is available. Set `enhancedAI.enabled` to `false` to disable Enhanced AI and remove its license. Omitting `enhancedAI` leaves the current Enhanced AI configuration unchanged.",
         "tags": [
           "Workspaces"
         ],
@@ -152106,9 +152129,12 @@
               "meetingRoom",
               "open",
               "desk",
+              "trainingRoom",
+              "auditorium",
+              "homeOffice",
               "other"
             ],
-            "description": "The workspace type.\n * `notSet` - No workspace type set.\n * `focus` - High concentration.\n * `huddle` - Brainstorm/collaboration.\n * `meetingRoom` - Dedicated meeting space.\n * `open` - Unstructured agile.\n * `desk` - Individual.\n * `other` - Unspecified.\n"
+            "description": "The workspace type.\n * `notSet` - No workspace type set.\n * `focus` - High concentration.\n * `huddle` - Brainstorm/collaboration.\n * `meetingRoom` - Dedicated meeting space.\n * `open` - Unstructured agile.\n * `desk` - Individual.\n * `trainingRoom` - Classroom-style training.\n * `auditorium` - Large audience presentations.\n * `homeOffice` - Workspace in a private home.\n * `other` - Unspecified.\n"
           },
           "sipAddress": {
             "type": "string",
@@ -152291,11 +152317,79 @@
             },
             "description": "A list of devices associated with the workspace."
           },
-          "capabilities": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CapabilityMap"
+          "dimensions": {
+            "type": "object",
+            "description": "Physical dimensions of the workspace, in centimeters.",
+            "properties": {
+              "width": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 20000,
+                "example": 500,
+                "description": "Width of the camera wall, in centimeters."
+              },
+              "length": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 20000,
+                "example": 400,
+                "description": "Distance from the camera wall to the opposite wall, in centimeters."
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 2000,
+                "example": 250,
+                "description": "Floor to ceiling height, in centimeters."
+              }
+            }
+          },
+          "dataSources": {
+            "type": "object",
+            "readOnly": true,
+            "description": "Whether each value was set manually by an admin or inferred by AI.",
+            "properties": {
+              "capacity": {
+                "type": "string",
+                "enum": [
+                  "admin",
+                  "ai"
+                ],
+                "description": "Whether `capacity` was set manually by an admin or inferred by AI."
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "admin",
+                  "ai"
+                ],
+                "description": "Whether `type` was set manually by an admin or inferred by AI."
+              },
+              "dimensions": {
+                "type": "string",
+                "enum": [
+                  "admin",
+                  "ai"
+                ],
+                "description": "Whether `dimensions` was set manually by an admin or inferred by AI."
+              }
             },
+            "required": [
+              "capacity",
+              "type"
+            ],
+            "example": {
+              "capacity": "ai",
+              "type": "admin",
+              "dimensions": "ai"
+            }
+          },
+          "capabilities": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CapabilityMap"
+              }
+            ],
             "description": "The map of workspace capabilities."
           },
           "plannedMaintenance": {
@@ -152384,9 +152478,12 @@
               "meetingRoom",
               "open",
               "desk",
+              "trainingRoom",
+              "auditorium",
+              "homeOffice",
               "other"
             ],
-            "description": "The type that best describes the workspace.\n * `notSet` - No workspace type set.\n * `focus` - High concentration.\n * `huddle` - Brainstorm/collaboration.\n * `meetingRoom` - Dedicated meeting space.\n * `open` - Unstructured agile.\n * `desk` - Individual.\n * `other` - Unspecified.\n"
+            "description": "The type that best describes the workspace.\n * `notSet` - No workspace type set.\n * `focus` - High concentration.\n * `huddle` - Brainstorm/collaboration.\n * `meetingRoom` - Dedicated meeting space.\n * `open` - Unstructured agile.\n * `desk` - Individual.\n * `trainingRoom` - Classroom-style training.\n * `auditorium` - Large audience presentations.\n * `homeOffice` - Workspace in a private home.\n * `other` - Unspecified.\n"
           },
           "sipAddress": {
             "type": "string",
@@ -152528,6 +152625,33 @@
               }
             },
             "description": "Indoor navigation configuration."
+          },
+          "dimensions": {
+            "type": "object",
+            "description": "Physical dimensions of the workspace, in centimeters. `width`, `length` and `height` must all be set.",
+            "properties": {
+              "width": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 20000,
+                "example": 500,
+                "description": "Width of the camera wall, in centimeters."
+              },
+              "length": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 20000,
+                "example": 400,
+                "description": "Distance from the camera wall to the opposite wall, in centimeters."
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 2000,
+                "example": 250,
+                "description": "Floor to ceiling height, in centimeters."
+              }
+            }
           }
         }
       },
@@ -152568,9 +152692,12 @@
               "meetingRoom",
               "open",
               "desk",
+              "trainingRoom",
+              "auditorium",
+              "homeOffice",
               "other"
             ],
-            "description": "The type that best describes the workspace.\n * `notSet` - No workspace type set.\n * `focus` - High concentration.\n * `huddle` - Brainstorm/collaboration.\n * `meetingRoom` - Dedicated meeting space.\n * `open` - Unstructured agile.\n * `desk` - Individual.\n * `other` - Unspecified.\n"
+            "description": "The type that best describes the workspace.\n * `notSet` - No workspace type set.\n * `focus` - High concentration.\n * `huddle` - Brainstorm/collaboration.\n * `meetingRoom` - Dedicated meeting space.\n * `open` - Unstructured agile.\n * `desk` - Individual.\n * `trainingRoom` - Classroom-style training.\n * `auditorium` - Large audience presentations.\n * `homeOffice` - Workspace in a private home.\n * `other` - Unspecified.\n"
           },
           "calendar": {
             "type": "object",
@@ -152704,6 +152831,36 @@
               }
             },
             "description": "Indoor navigation configuration."
+          },
+          "dimensions": {
+            "type": "object",
+            "description": "Physical dimensions of the workspace, in centimeters. `width`, `length` and `height` must all be set, or all be `null` to remove the dimensions. Omitting `dimensions` leaves them unchanged.",
+            "properties": {
+              "width": {
+                "type": "integer",
+                "nullable": true,
+                "minimum": 100,
+                "maximum": 20000,
+                "example": 500,
+                "description": "Width of the camera wall, in centimeters."
+              },
+              "length": {
+                "type": "integer",
+                "nullable": true,
+                "minimum": 100,
+                "maximum": 20000,
+                "example": 400,
+                "description": "Distance from the camera wall to the opposite wall, in centimeters."
+              },
+              "height": {
+                "type": "integer",
+                "nullable": true,
+                "minimum": 100,
+                "maximum": 2000,
+                "example": 250,
+                "description": "Floor to ceiling height, in centimeters."
+              }
+            }
           }
         }
       },

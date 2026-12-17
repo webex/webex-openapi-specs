@@ -38057,9 +38057,12 @@
               "meetingRoom",
               "open",
               "desk",
+              "trainingRoom",
+              "auditorium",
+              "homeOffice",
               "other"
             ],
-            "description": "The workspace type.\n * `notSet` - No workspace type set.\n * `focus` - High concentration.\n * `huddle` - Brainstorm/collaboration.\n * `meetingRoom` - Dedicated meeting space.\n * `open` - Unstructured agile.\n * `desk` - Individual.\n * `other` - Unspecified.\n"
+            "description": "The workspace type.\n * `notSet` - No workspace type set.\n * `focus` - High concentration.\n * `huddle` - Brainstorm/collaboration.\n * `meetingRoom` - Dedicated meeting space.\n * `open` - Unstructured agile.\n * `desk` - Individual.\n * `trainingRoom` - Classroom-style training.\n * `auditorium` - Large audience presentations.\n * `homeOffice` - Workspace in a private home.\n * `other` - Unspecified.\n"
           },
           "sipAddress": {
             "type": "string",
@@ -38242,11 +38245,79 @@
             },
             "description": "A list of devices associated with the workspace."
           },
-          "capabilities": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CapabilityMap"
+          "dimensions": {
+            "type": "object",
+            "description": "Physical dimensions of the workspace, in centimeters.",
+            "properties": {
+              "width": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 20000,
+                "example": 500,
+                "description": "Width of the camera wall, in centimeters."
+              },
+              "length": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 20000,
+                "example": 400,
+                "description": "Distance from the camera wall to the opposite wall, in centimeters."
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 2000,
+                "example": 250,
+                "description": "Floor to ceiling height, in centimeters."
+              }
+            }
+          },
+          "dataSources": {
+            "type": "object",
+            "readOnly": true,
+            "description": "Whether each value was set manually by an admin or inferred by AI.",
+            "properties": {
+              "capacity": {
+                "type": "string",
+                "enum": [
+                  "admin",
+                  "ai"
+                ],
+                "description": "Whether `capacity` was set manually by an admin or inferred by AI."
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "admin",
+                  "ai"
+                ],
+                "description": "Whether `type` was set manually by an admin or inferred by AI."
+              },
+              "dimensions": {
+                "type": "string",
+                "enum": [
+                  "admin",
+                  "ai"
+                ],
+                "description": "Whether `dimensions` was set manually by an admin or inferred by AI."
+              }
             },
+            "required": [
+              "capacity",
+              "type"
+            ],
+            "example": {
+              "capacity": "ai",
+              "type": "admin",
+              "dimensions": "ai"
+            }
+          },
+          "capabilities": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CapabilityMap"
+              }
+            ],
             "description": "The map of workspace capabilities."
           },
           "plannedMaintenance": {
@@ -38335,9 +38406,12 @@
               "meetingRoom",
               "open",
               "desk",
+              "trainingRoom",
+              "auditorium",
+              "homeOffice",
               "other"
             ],
-            "description": "The type that best describes the workspace.\n * `notSet` - No workspace type set.\n * `focus` - High concentration.\n * `huddle` - Brainstorm/collaboration.\n * `meetingRoom` - Dedicated meeting space.\n * `open` - Unstructured agile.\n * `desk` - Individual.\n * `other` - Unspecified.\n"
+            "description": "The type that best describes the workspace.\n * `notSet` - No workspace type set.\n * `focus` - High concentration.\n * `huddle` - Brainstorm/collaboration.\n * `meetingRoom` - Dedicated meeting space.\n * `open` - Unstructured agile.\n * `desk` - Individual.\n * `trainingRoom` - Classroom-style training.\n * `auditorium` - Large audience presentations.\n * `homeOffice` - Workspace in a private home.\n * `other` - Unspecified.\n"
           },
           "sipAddress": {
             "type": "string",
@@ -38479,6 +38553,33 @@
               }
             },
             "description": "Indoor navigation configuration."
+          },
+          "dimensions": {
+            "type": "object",
+            "description": "Physical dimensions of the workspace, in centimeters. `width`, `length` and `height` must all be set.",
+            "properties": {
+              "width": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 20000,
+                "example": 500,
+                "description": "Width of the camera wall, in centimeters."
+              },
+              "length": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 20000,
+                "example": 400,
+                "description": "Distance from the camera wall to the opposite wall, in centimeters."
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 2000,
+                "example": 250,
+                "description": "Floor to ceiling height, in centimeters."
+              }
+            }
           }
         }
       },
@@ -38519,9 +38620,12 @@
               "meetingRoom",
               "open",
               "desk",
+              "trainingRoom",
+              "auditorium",
+              "homeOffice",
               "other"
             ],
-            "description": "The type that best describes the workspace.\n * `notSet` - No workspace type set.\n * `focus` - High concentration.\n * `huddle` - Brainstorm/collaboration.\n * `meetingRoom` - Dedicated meeting space.\n * `open` - Unstructured agile.\n * `desk` - Individual.\n * `other` - Unspecified.\n"
+            "description": "The type that best describes the workspace.\n * `notSet` - No workspace type set.\n * `focus` - High concentration.\n * `huddle` - Brainstorm/collaboration.\n * `meetingRoom` - Dedicated meeting space.\n * `open` - Unstructured agile.\n * `desk` - Individual.\n * `trainingRoom` - Classroom-style training.\n * `auditorium` - Large audience presentations.\n * `homeOffice` - Workspace in a private home.\n * `other` - Unspecified.\n"
           },
           "calendar": {
             "type": "object",
@@ -38655,6 +38759,36 @@
               }
             },
             "description": "Indoor navigation configuration."
+          },
+          "dimensions": {
+            "type": "object",
+            "description": "Physical dimensions of the workspace, in centimeters. `width`, `length` and `height` must all be set, or all be `null` to remove the dimensions. Omitting `dimensions` leaves them unchanged.",
+            "properties": {
+              "width": {
+                "type": "integer",
+                "nullable": true,
+                "minimum": 100,
+                "maximum": 20000,
+                "example": 500,
+                "description": "Width of the camera wall, in centimeters."
+              },
+              "length": {
+                "type": "integer",
+                "nullable": true,
+                "minimum": 100,
+                "maximum": 20000,
+                "example": 400,
+                "description": "Distance from the camera wall to the opposite wall, in centimeters."
+              },
+              "height": {
+                "type": "integer",
+                "nullable": true,
+                "minimum": 100,
+                "maximum": 2000,
+                "example": 250,
+                "description": "Floor to ceiling height, in centimeters."
+              }
+            }
           }
         }
       },

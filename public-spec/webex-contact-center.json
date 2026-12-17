@@ -1922,6 +1922,26 @@
                     }
                   }
                 },
+                "aiAgentSentimentAnalysisPatchExample": {
+                  "summary": "Enable AI Agent Sentiment Analysis",
+                  "description": "Requires update access to Sentiment Analysis.",
+                  "value": {
+                    "id": "26e2df70-0f77-41b8-8e8f-1d76e92c9638",
+                    "aiAgentSentimentAnalysis": {
+                      "enable": true
+                    }
+                  }
+                },
+                "aiAgentEvaluationsAndAnalyticsPatchExample": {
+                  "summary": "Enable AI Agent Evaluations and Analytics",
+                  "description": "Requires update access to Evaluations and Analytics.",
+                  "value": {
+                    "id": "26e2df70-0f77-41b8-8e8f-1d76e92c9638",
+                    "aiAgentEvaluationsAndAnalytics": {
+                      "enable": true
+                    }
+                  }
+                },
                 "agentWellbeingPatchExample": {
                   "summary": "Agent Wellbeing configuration update",
                   "description": "Agent Wellbeing configuration update. Must have access to update.",
@@ -2173,8 +2193,60 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "string",
-                  "example": "\"{\n    \"meta\": {\n        \"orgid\": \"28bde207-a31c-49de-8e66-9b83954d6355\",\n        \"page\": 0,\n        \"pageSize\": 100,\n        \"totalPages\": 1,\n        \"totalRecords\": 1,\n        \"links\": {\n            \"self\": \"/cms/api/organization/28bde207-a31c-49de-8e66-9b83954d6355/v2/ai-feature?page=0&pageSize=100\"\n        }\n    },\n    \"data\": [\n        {\n            \"organizationId\": \"28bde207-a31c-49de-8e66-9b83954d6355\",\n            \"id\": \"d4bff13d-ae88-49d6-872f-e4b58bddc10b\",\n            \"version\": 9,\n            \"realtimeTranscripts\": {\n                \"enable\": true,\n                \"agentInclusionType\": \"ALL\",\n                \"queuesInclusionType\": \"ALL\"\n            },\n            \"suggestedResponses\": {\n                \"enable\": false\n            },\n            \"generatedSummaries\": {\n                \"callDropSummariesEnabled\": true,\n                \"virtualAgentTransferSummariesEnabled\": true,\n                \"consultTransferSummariesEnabled\": false,\n                \"wrapUpSummariesEnabled\": false,\n                \"queuesInclusionType\": \"ALL\"\n            },\n            \"agentWellbeing\": {\n                \"enable\": true,\n                \"agentInclusionType\": \"ALL\",\n                \"wellnessBreakReminders\": \"DISABLED\"\n            },\n            \"autoCSAT\": {\n                \"enable\": true,\n                \"queuesInclusionType\": \"SPECIFIC\",\n                \"surveyDataSource\": \"EXPERIENCE_MANAGEMENT\"\n            },\n            \"links\": [],\n            \"createdTime\": 1770337368000,\n            \"lastUpdatedTime\": 1771607999000\n        }\n    ]\n}\"",
+                  "type": "object",
+                  "example": {
+                    "meta": {
+                      "orgid": "28bde207-a31c-49de-8e66-9b83954d6355",
+                      "page": 0,
+                      "pageSize": 100,
+                      "totalPages": 1,
+                      "totalRecords": 1,
+                      "links": {
+                        "self": "/cms/api/organization/28bde207-a31c-49de-8e66-9b83954d6355/v2/ai-feature?page=0&pageSize=100"
+                      }
+                    },
+                    "data": [
+                      {
+                        "organizationId": "28bde207-a31c-49de-8e66-9b83954d6355",
+                        "id": "d4bff13d-ae88-49d6-872f-e4b58bddc10b",
+                        "version": 9,
+                        "realtimeTranscripts": {
+                          "enable": true,
+                          "agentInclusionType": "ALL",
+                          "queuesInclusionType": "ALL"
+                        },
+                        "suggestedResponses": {
+                          "enable": false
+                        },
+                        "generatedSummaries": {
+                          "callDropSummariesEnabled": true,
+                          "virtualAgentTransferSummariesEnabled": true,
+                          "consultTransferSummariesEnabled": false,
+                          "wrapUpSummariesEnabled": false,
+                          "queuesInclusionType": "ALL"
+                        },
+                        "agentWellbeing": {
+                          "enable": true,
+                          "agentInclusionType": "ALL",
+                          "wellnessBreakReminders": "DISABLED"
+                        },
+                        "autoCSAT": {
+                          "enable": true,
+                          "queuesInclusionType": "SPECIFIC",
+                          "surveyDataSource": "EXPERIENCE_MANAGEMENT"
+                        },
+                        "aiAgentSentimentAnalysis": {
+                          "enable": true
+                        },
+                        "aiAgentEvaluationsAndAnalytics": {
+                          "enable": true
+                        },
+                        "links": [],
+                        "createdTime": 1770337368000,
+                        "lastUpdatedTime": 1771607999000
+                      }
+                    ]
+                  },
                   "properties": {
                     "meta": {
                       "$ref": "#/components/schemas/MetaDataWithPagingInfo"
@@ -84596,9 +84668,12 @@
               "meetingRoom",
               "open",
               "desk",
+              "trainingRoom",
+              "auditorium",
+              "homeOffice",
               "other"
             ],
-            "description": "The workspace type.\n * `notSet` - No workspace type set.\n * `focus` - High concentration.\n * `huddle` - Brainstorm/collaboration.\n * `meetingRoom` - Dedicated meeting space.\n * `open` - Unstructured agile.\n * `desk` - Individual.\n * `other` - Unspecified.\n"
+            "description": "The workspace type.\n * `notSet` - No workspace type set.\n * `focus` - High concentration.\n * `huddle` - Brainstorm/collaboration.\n * `meetingRoom` - Dedicated meeting space.\n * `open` - Unstructured agile.\n * `desk` - Individual.\n * `trainingRoom` - Classroom-style training.\n * `auditorium` - Large audience presentations.\n * `homeOffice` - Workspace in a private home.\n * `other` - Unspecified.\n"
           },
           "sipAddress": {
             "type": "string",
@@ -84781,11 +84856,79 @@
             },
             "description": "A list of devices associated with the workspace."
           },
-          "capabilities": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CapabilityMap"
+          "dimensions": {
+            "type": "object",
+            "description": "Physical dimensions of the workspace, in centimeters.",
+            "properties": {
+              "width": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 20000,
+                "example": 500,
+                "description": "Width of the camera wall, in centimeters."
+              },
+              "length": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 20000,
+                "example": 400,
+                "description": "Distance from the camera wall to the opposite wall, in centimeters."
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 2000,
+                "example": 250,
+                "description": "Floor to ceiling height, in centimeters."
+              }
+            }
+          },
+          "dataSources": {
+            "type": "object",
+            "readOnly": true,
+            "description": "Whether each value was set manually by an admin or inferred by AI.",
+            "properties": {
+              "capacity": {
+                "type": "string",
+                "enum": [
+                  "admin",
+                  "ai"
+                ],
+                "description": "Whether `capacity` was set manually by an admin or inferred by AI."
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "admin",
+                  "ai"
+                ],
+                "description": "Whether `type` was set manually by an admin or inferred by AI."
+              },
+              "dimensions": {
+                "type": "string",
+                "enum": [
+                  "admin",
+                  "ai"
+                ],
+                "description": "Whether `dimensions` was set manually by an admin or inferred by AI."
+              }
             },
+            "required": [
+              "capacity",
+              "type"
+            ],
+            "example": {
+              "capacity": "ai",
+              "type": "admin",
+              "dimensions": "ai"
+            }
+          },
+          "capabilities": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CapabilityMap"
+              }
+            ],
             "description": "The map of workspace capabilities."
           },
           "plannedMaintenance": {
@@ -84874,9 +85017,12 @@
               "meetingRoom",
               "open",
               "desk",
+              "trainingRoom",
+              "auditorium",
+              "homeOffice",
               "other"
             ],
-            "description": "The type that best describes the workspace.\n * `notSet` - No workspace type set.\n * `focus` - High concentration.\n * `huddle` - Brainstorm/collaboration.\n * `meetingRoom` - Dedicated meeting space.\n * `open` - Unstructured agile.\n * `desk` - Individual.\n * `other` - Unspecified.\n"
+            "description": "The type that best describes the workspace.\n * `notSet` - No workspace type set.\n * `focus` - High concentration.\n * `huddle` - Brainstorm/collaboration.\n * `meetingRoom` - Dedicated meeting space.\n * `open` - Unstructured agile.\n * `desk` - Individual.\n * `trainingRoom` - Classroom-style training.\n * `auditorium` - Large audience presentations.\n * `homeOffice` - Workspace in a private home.\n * `other` - Unspecified.\n"
           },
           "sipAddress": {
             "type": "string",
@@ -85018,6 +85164,33 @@
               }
             },
             "description": "Indoor navigation configuration."
+          },
+          "dimensions": {
+            "type": "object",
+            "description": "Physical dimensions of the workspace, in centimeters. `width`, `length` and `height` must all be set.",
+            "properties": {
+              "width": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 20000,
+                "example": 500,
+                "description": "Width of the camera wall, in centimeters."
+              },
+              "length": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 20000,
+                "example": 400,
+                "description": "Distance from the camera wall to the opposite wall, in centimeters."
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 2000,
+                "example": 250,
+                "description": "Floor to ceiling height, in centimeters."
+              }
+            }
           }
         }
       },
@@ -85058,9 +85231,12 @@
               "meetingRoom",
               "open",
               "desk",
+              "trainingRoom",
+              "auditorium",
+              "homeOffice",
               "other"
             ],
-            "description": "The type that best describes the workspace.\n * `notSet` - No workspace type set.\n * `focus` - High concentration.\n * `huddle` - Brainstorm/collaboration.\n * `meetingRoom` - Dedicated meeting space.\n * `open` - Unstructured agile.\n * `desk` - Individual.\n * `other` - Unspecified.\n"
+            "description": "The type that best describes the workspace.\n * `notSet` - No workspace type set.\n * `focus` - High concentration.\n * `huddle` - Brainstorm/collaboration.\n * `meetingRoom` - Dedicated meeting space.\n * `open` - Unstructured agile.\n * `desk` - Individual.\n * `trainingRoom` - Classroom-style training.\n * `auditorium` - Large audience presentations.\n * `homeOffice` - Workspace in a private home.\n * `other` - Unspecified.\n"
           },
           "calendar": {
             "type": "object",
@@ -85194,6 +85370,36 @@
               }
             },
             "description": "Indoor navigation configuration."
+          },
+          "dimensions": {
+            "type": "object",
+            "description": "Physical dimensions of the workspace, in centimeters. `width`, `length` and `height` must all be set, or all be `null` to remove the dimensions. Omitting `dimensions` leaves them unchanged.",
+            "properties": {
+              "width": {
+                "type": "integer",
+                "nullable": true,
+                "minimum": 100,
+                "maximum": 20000,
+                "example": 500,
+                "description": "Width of the camera wall, in centimeters."
+              },
+              "length": {
+                "type": "integer",
+                "nullable": true,
+                "minimum": 100,
+                "maximum": 20000,
+                "example": 400,
+                "description": "Distance from the camera wall to the opposite wall, in centimeters."
+              },
+              "height": {
+                "type": "integer",
+                "nullable": true,
+                "minimum": 100,
+                "maximum": 2000,
+                "example": 250,
+                "description": "Floor to ceiling height, in centimeters."
+              }
+            }
           }
         }
       },
@@ -86187,6 +86393,12 @@
             "queuesInclusionType": "SPECIFIC",
             "surveyDataSource": "EXPERIENCE_MANAGEMENT"
           },
+          "aiAgentSentimentAnalysis": {
+            "enable": true
+          },
+          "aiAgentEvaluationsAndAnalytics": {
+            "enable": true
+          },
           "links": [],
           "createdTime": 1770337368000,
           "lastUpdatedTime": 1771607999000
@@ -86235,6 +86447,12 @@
           },
           "sentimentAnalysis": {
             "$ref": "#/components/schemas/SentimentAnalysisDTO"
+          },
+          "aiAgentSentimentAnalysis": {
+            "$ref": "#/components/schemas/AiAgentSentimentAnalysisDTO"
+          },
+          "aiAgentEvaluationsAndAnalytics": {
+            "$ref": "#/components/schemas/AiEvaluationsAnalyticsDTO"
           },
           "predictedWaitTime": {
             "$ref": "#/components/schemas/PredictedWaitTimeDTO"
@@ -86459,6 +86677,34 @@
           "enable"
         ]
       },
+      "AiAgentSentimentAnalysisDTO": {
+        "type": "object",
+        "description": "Applies to the entire organization. Requires both AI Quality Management (AIQM) and Webex AI Agents (WEBEXAIAGENTS) licenses. Responses omit this setting for organizations without both licenses.",
+        "properties": {
+          "enable": {
+            "type": "boolean",
+            "description": "Set to true to enable sentiment analysis for AI agents, or false to disable it. Defaults to false for a new configuration.",
+            "example": true
+          }
+        },
+        "required": [
+          "enable"
+        ]
+      },
+      "AiEvaluationsAnalyticsDTO": {
+        "type": "object",
+        "description": "Applies to the entire organization. Requires both AI Quality Management (AIQM) and Webex AI Agents (WEBEXAIAGENTS) licenses. Responses omit this setting for organizations without both licenses.",
+        "properties": {
+          "enable": {
+            "type": "boolean",
+            "description": "Set to true to enable evaluations and analytics for AI agents, or false to disable it. Defaults to false for a new configuration.",
+            "example": true
+          }
+        },
+        "required": [
+          "enable"
+        ]
+      },
       "PredictedWaitTimeDTO": {
         "type": "object",
         "description": "AI wait time feature configuration",
@@ -86493,12 +86739,12 @@
           "cjdsWorkspaceId": {
             "type": "string",
             "description": "Id of the CJDS workspace id to be used for model training.",
-            "example": true
+            "example": "69802e0810177b630f5e3849"
           },
           "cjdsProfileTemplateId": {
             "type": "string",
             "description": "Id of the CJDS Profile template to be used for model training.",
-            "example": true
+            "example": "69802e0810177b630f5e384b"
           }
         }
       },
