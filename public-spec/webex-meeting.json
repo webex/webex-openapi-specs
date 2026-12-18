@@ -35138,29 +35138,92 @@
         "properties": {
           "sessionId": {
             "type": "string",
-            "example": "Y2lzY29...",
+            "example": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9IRFNFU1NJT04vMTExMTExMTEtMjIyMi00MzMzLTg0NDQtNTU1NTU1NTU1NTU1fDIwMjYtMTAtMzFUMTI6MDA6MDAuMTIzNDU2Wg==",
             "description": "A unique identifier for a hot desk session."
           },
           "workspaceId": {
             "type": "string",
-            "example": "YL34EmB...",
-            "description": "The workspace where the hot desk session is active."
+            "example": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QTEFDRS8xMTExMTExMS0yMjIyLTQzMzMtODQ0NC01NTU1NTU1NTU1NTU=",
+            "description": "The workspace associated with the hot desk session."
           },
           "personId": {
             "type": "string",
-            "example": "YL34EmA...",
-            "description": "The id of the person who initiated the hot desk session."
-          },
-          "bookingStartTime": {
-            "type": "string",
-            "example": "2024-08-29T12:00:00Z",
-            "description": "The start time of the booking."
+            "example": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QRU9QTEUvNjY2NjY2NjYtNzc3Ny00ODg4LTg5OTktYWFhYWFhYWFhYWFh",
+            "description": "The person signed in to the device."
           },
           "bookingEndTime": {
             "type": "string",
-            "example": "2024-08-29T20:00:00Z",
-            "description": "The end time of the booking."
+            "example": "2026-10-31T12:30:00Z",
+            "description": "The session end time in UTC. Omitted when unavailable.",
+            "format": "date-time"
+          },
+          "createdTime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-10-31T12:00:00.123456Z",
+            "description": "The UTC session creation time, fixed for the life of the session."
+          },
+          "bookingStartTime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-10-31T12:00:05Z",
+            "description": "The device-reported session start time in UTC. Omitted until the device reports a start time."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "active",
+              "error"
+            ],
+            "example": "active",
+            "description": "The current state of the hot desk session."
+          },
+          "errorDescription": {
+            "type": "string",
+            "example": "Activation timed out.",
+            "description": "The error description, returned only when `status` is `error`."
           }
+        },
+        "example": {
+          "sessionId": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9IRFNFU1NJT04vMTExMTExMTEtMjIyMi00MzMzLTg0NDQtNTU1NTU1NTU1NTU1fDIwMjYtMTAtMzFUMTI6MDA6MDAuMTIzNDU2Wg==",
+          "workspaceId": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QTEFDRS8xMTExMTExMS0yMjIyLTQzMzMtODQ0NC01NTU1NTU1NTU1NTU=",
+          "personId": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QRU9QTEUvNjY2NjY2NjYtNzc3Ny00ODg4LTg5OTktYWFhYWFhYWFhYWFh",
+          "createdTime": "2026-10-31T12:00:00.123456Z",
+          "bookingStartTime": "2026-10-31T12:00:05Z",
+          "bookingEndTime": "2026-10-31T12:30:00Z",
+          "status": "active"
+        }
+      },
+      "StartHotDeskSessionRequest": {
+        "type": "object",
+        "required": [
+          "workspaceId",
+          "personId"
+        ],
+        "properties": {
+          "workspaceId": {
+            "type": "string",
+            "description": "The Webex workspace ID.",
+            "example": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QTEFDRS8xMTExMTExMS0yMjIyLTQzMzMtODQ0NC01NTU1NTU1NTU1NTU="
+          },
+          "personId": {
+            "type": "string",
+            "description": "The Webex person ID of the user to sign in.",
+            "example": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QRU9QTEUvNjY2NjY2NjYtNzc3Ny00ODg4LTg5OTktYWFhYWFhYWFhYWFh"
+          },
+          "sessionEndTime": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "UTC session end time, at least 1 minute after request acceptance and within the effective maximum sign-in duration. If omitted, the end time defaults to 24 hours after acceptance or the latest allowed end time, whichever comes first. Fractional seconds are truncated.",
+            "example": "2026-10-31T12:30:00Z"
+          }
+        },
+        "example": {
+          "workspaceId": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QTEFDRS8xMTExMTExMS0yMjIyLTQzMzMtODQ0NC01NTU1NTU1NTU1NTU=",
+          "personId": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QRU9QTEUvNjY2NjY2NjYtNzc3Ny00ODg4LTg5OTktYWFhYWFhYWFhYWFh",
+          "sessionEndTime": "2026-10-31T12:30:00Z"
         }
       },
       "PutCommonLocationObject": {

@@ -5,7 +5,12 @@
     "version": "1.0.0",
     "description": "The Webex Device APIs provide endpoints for managing and monitoring Webex devices, including registration, configuration, status retrieval, workspace assignment, and firmware management. These APIs support automation of device onboarding, health monitoring, remote troubleshooting, and bulk configuration updates. Integration scenarios include custom device dashboards, proactive alerting, and seamless workspace management for meeting rooms and shared spaces. The APIs are essential for IT teams managing large fleets of Webex devices across distributed environments."
   },
-  "tags": [],
+  "tags": [
+    {
+      "name": "Hot Desk",
+      "description": "Manage hot desk sessions on workspace devices."
+    }
+  ],
   "paths": {
     "/telephony/config/devices/{deviceId}/members": {
       "get": {
@@ -9422,11 +9427,13 @@
                 "example": {
                   "items": [
                     {
-                      "sessionId": "Y2lzY29...",
-                      "workspaceId": "YL34EmB...",
-                      "personId": "YL34EmA...",
-                      "bookingStartTime": "2024-08-29T12:00:00Z",
-                      "bookingEndTime": "2024-08-29T20:00:00Z"
+                      "sessionId": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9IRFNFU1NJT04vMTExMTExMTEtMjIyMi00MzMzLTg0NDQtNTU1NTU1NTU1NTU1fDIwMjYtMTAtMzFUMTI6MDA6MDAuMTIzNDU2Wg==",
+                      "workspaceId": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QTEFDRS8xMTExMTExMS0yMjIyLTQzMzMtODQ0NC01NTU1NTU1NTU1NTU=",
+                      "personId": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QRU9QTEUvNjY2NjY2NjYtNzc3Ny00ODg4LTg5OTktYWFhYWFhYWFhYWFh",
+                      "createdTime": "2026-10-31T12:00:00.123456Z",
+                      "bookingStartTime": "2026-10-31T12:00:05Z",
+                      "bookingEndTime": "2026-10-31T12:30:00Z",
+                      "status": "active"
                     }
                   ]
                 }
@@ -9481,7 +9488,7 @@
         },
         "summary": "List Sessions",
         "operationId": "listSessions",
-        "description": "List hot desk sessions.\n\nUse query parameters to filter the response.\nThe `orgId` parameter is for use by partner administrators acting on a managed organization.\nThe `personId` and `workspaceId` parameters are optional and are used to filter the response to only include sessions for a specific person or workspace.\nWhen used together they are used as an AND filter.",
+        "description": "List pending and active hot desk sessions.\n\nUse query parameters to filter the response.\nThe `orgId` parameter is for use by partner administrators acting on a managed organization.\nThe `personId` and `workspaceId` parameters are optional and are used to filter the response to only include sessions for a specific person or workspace.\nWhen used together they are used as an AND filter.",
         "tags": [
           "Hot Desk"
         ],
@@ -9490,7 +9497,7 @@
             "name": "orgId",
             "in": "query",
             "description": "List sessions in this organization. Only admin users of another organization (such as partners) may use this parameter.",
-            "example": "Y2lzY29...",
+            "example": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9PUkdBTklaQVRJT04vYmJiYmJiYmItY2NjYy00ZGRkLThlZWUtZmZmZmZmZmZmZmZm",
             "schema": {
               "type": "string"
             }
@@ -9499,7 +9506,7 @@
             "name": "personId",
             "in": "query",
             "description": "List sessions for this person.",
-            "example": "YL34EmA...",
+            "example": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QRU9QTEUvNjY2NjY2NjYtNzc3Ny00ODg4LTg5OTktYWFhYWFhYWFhYWFh",
             "schema": {
               "type": "string"
             }
@@ -9508,12 +9515,95 @@
             "name": "workspaceId",
             "in": "query",
             "description": "List sessions for this workspace.",
-            "example": "YL34EmB...",
+            "example": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QTEFDRS8xMTExMTExMS0yMjIyLTQzMzMtODQ0NC01NTU1NTU1NTU1NTU=",
             "schema": {
               "type": "string"
             }
           }
         ]
+      },
+      "post": {
+        "summary": "Create Session",
+        "operationId": "createSession",
+        "description": "Start a remote hot desk session. Requires an administrator token with `spark-admin:workspaces_write` and `Identity:one_time_password`.\n\nThe person and workspace identified by `personId` and `workspaceId` must belong to the caller's organization. Remote sign-in must be enabled, and the workspace must have hotdesking enabled with one supported device.\n\nReturns a pending session. Use the `Location` header or `sessionId` with Get Session to check activation.",
+        "tags": [
+          "Hot Desk"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartHotDeskSessionRequest"
+              },
+              "example": {
+                "workspaceId": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QTEFDRS8xMTExMTExMS0yMjIyLTQzMzMtODQ0NC01NTU1NTU1NTU1NTU=",
+                "personId": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QRU9QTEUvNjY2NjY2NjYtNzc3Ny00ODg4LTg5OTktYWFhYWFhYWFhYWFh",
+                "sessionEndTime": "2026-10-31T12:30:00Z"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "headers": {
+              "Location": {
+                "description": "The session URL.",
+                "schema": {
+                  "type": "string",
+                  "format": "uri",
+                  "example": "https://webexapis.com/v1/hotdesk/sessions/Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9IRFNFU1NJT04vMTExMTExMTEtMjIyMi00MzMzLTg0NDQtNTU1NTU1NTU1NTU1fDIwMjYtMTAtMzFUMTI6MDA6MDAuMTIzNDU2Wg=="
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HotDesk"
+                },
+                "example": {
+                  "sessionId": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9IRFNFU1NJT04vMTExMTExMTEtMjIyMi00MzMzLTg0NDQtNTU1NTU1NTU1NTU1fDIwMjYtMTAtMzFUMTI6MDA6MDAuMTIzNDU2Wg==",
+                  "workspaceId": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QTEFDRS8xMTExMTExMS0yMjIyLTQzMzMtODQ0NC01NTU1NTU1NTU1NTU=",
+                  "personId": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QRU9QTEUvNjY2NjY2NjYtNzc3Ny00ODg4LTg5OTktYWFhYWFhYWFhYWFh",
+                  "createdTime": "2026-10-31T12:00:00.123456Z",
+                  "bookingEndTime": "2026-10-31T12:30:00Z",
+                  "status": "pending"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request: The request was invalid or cannot be otherwise served. An accompanying error message will explain further."
+          },
+          "401": {
+            "description": "Unauthorized: Authentication credentials were missing or incorrect."
+          },
+          "403": {
+            "description": "Forbidden: The request is understood, but it has been refused or access is not allowed."
+          },
+          "404": {
+            "description": "Not Found: Person, workspace, or remote sign-in unavailable."
+          },
+          "409": {
+            "description": "Conflict: Workspace already has an active or pending session."
+          },
+          "429": {
+            "description": "Too Many Requests: Too many requests have been sent in a given amount of time and the request has been rate limited. A Retry-After header should be present that specifies how many seconds you need to wait before a successful request can be made."
+          },
+          "500": {
+            "description": "Internal Server Error: Something went wrong on the server. If the issue persists, feel free to contact the [Webex Developer Support team](/explore/support)."
+          },
+          "502": {
+            "description": "Bad Gateway: The server could not obtain a valid response from an upstream service. Try again later."
+          },
+          "503": {
+            "description": "Service Unavailable: The service is temporarily unavailable. Try again later."
+          },
+          "504": {
+            "description": "Gateway Timeout: An upstream server failed to respond on time."
+          }
+        }
       }
     },
     "/hotdesk/sessions/{sessionId}": {
@@ -9582,12 +9672,80 @@
             "in": "path",
             "description": "The unique identifier for the hot desk session.",
             "required": true,
-            "example": "Y2lzY29zcGFyazovL3VzL0hEU0VTU0lPTi9lZTY1NDQ5OC00OGU5LTQxMTItOWYxMi1lZmJiYTJkOTE4ZWV8MjAyNC0wNS0xMVQxMDowMDowMFo=",
+            "example": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9IRFNFU1NJT04vMTExMTExMTEtMjIyMi00MzMzLTg0NDQtNTU1NTU1NTU1NTU1fDIwMjYtMTAtMzFUMTI6MDA6MDAuMTIzNDU2Wg==",
             "schema": {
               "type": "string"
             }
           }
         ]
+      },
+      "get": {
+        "summary": "Get Session",
+        "operationId": "getSession",
+        "description": "Get a hot desk session. Requires `spark-admin:workspaces_read` and administrator access to the workspace organization. Delegated administrators are supported.\n\nUse the `sessionId` returned by Create Session or List Sessions.",
+        "tags": [
+          "Hot Desk"
+        ],
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "description": "The session ID returned by Create Session or List Sessions.",
+            "required": true,
+            "example": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9IRFNFU1NJT04vMTExMTExMTEtMjIyMi00MzMzLTg0NDQtNTU1NTU1NTU1NTU1fDIwMjYtMTAtMzFUMTI6MDA6MDAuMTIzNDU2Wg==",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HotDesk"
+                },
+                "example": {
+                  "sessionId": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9IRFNFU1NJT04vMTExMTExMTEtMjIyMi00MzMzLTg0NDQtNTU1NTU1NTU1NTU1fDIwMjYtMTAtMzFUMTI6MDA6MDAuMTIzNDU2Wg==",
+                  "workspaceId": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QTEFDRS8xMTExMTExMS0yMjIyLTQzMzMtODQ0NC01NTU1NTU1NTU1NTU=",
+                  "personId": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QRU9QTEUvNjY2NjY2NjYtNzc3Ny00ODg4LTg5OTktYWFhYWFhYWFhYWFh",
+                  "createdTime": "2026-10-31T12:00:00.123456Z",
+                  "bookingStartTime": "2026-10-31T12:00:05Z",
+                  "bookingEndTime": "2026-10-31T12:30:00Z",
+                  "status": "active"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request: The request was invalid or cannot be otherwise served. An accompanying error message will explain further."
+          },
+          "401": {
+            "description": "Unauthorized: Authentication credentials were missing or incorrect."
+          },
+          "403": {
+            "description": "Forbidden: The request is understood, but it has been refused or access is not allowed."
+          },
+          "404": {
+            "description": "Not Found: Session is unavailable or has been replaced."
+          },
+          "429": {
+            "description": "Too Many Requests: Too many requests have been sent in a given amount of time and the request has been rate limited. A Retry-After header should be present that specifies how many seconds you need to wait before a successful request can be made."
+          },
+          "500": {
+            "description": "Internal Server Error: Something went wrong on the server. If the issue persists, feel free to contact the [Webex Developer Support team](/explore/support)."
+          },
+          "502": {
+            "description": "Bad Gateway: The server could not obtain a valid response from an upstream service. Try again later."
+          },
+          "503": {
+            "description": "Service Unavailable: The service is temporarily unavailable. Try again later."
+          },
+          "504": {
+            "description": "Gateway Timeout: An upstream server failed to respond on time."
+          }
+        }
       }
     },
     "/locations": {
@@ -20364,29 +20522,92 @@
         "properties": {
           "sessionId": {
             "type": "string",
-            "example": "Y2lzY29...",
+            "example": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9IRFNFU1NJT04vMTExMTExMTEtMjIyMi00MzMzLTg0NDQtNTU1NTU1NTU1NTU1fDIwMjYtMTAtMzFUMTI6MDA6MDAuMTIzNDU2Wg==",
             "description": "A unique identifier for a hot desk session."
           },
           "workspaceId": {
             "type": "string",
-            "example": "YL34EmB...",
-            "description": "The workspace where the hot desk session is active."
+            "example": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QTEFDRS8xMTExMTExMS0yMjIyLTQzMzMtODQ0NC01NTU1NTU1NTU1NTU=",
+            "description": "The workspace associated with the hot desk session."
           },
           "personId": {
             "type": "string",
-            "example": "YL34EmA...",
-            "description": "The id of the person who initiated the hot desk session."
-          },
-          "bookingStartTime": {
-            "type": "string",
-            "example": "2024-08-29T12:00:00Z",
-            "description": "The start time of the booking."
+            "example": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QRU9QTEUvNjY2NjY2NjYtNzc3Ny00ODg4LTg5OTktYWFhYWFhYWFhYWFh",
+            "description": "The person signed in to the device."
           },
           "bookingEndTime": {
             "type": "string",
-            "example": "2024-08-29T20:00:00Z",
-            "description": "The end time of the booking."
+            "example": "2026-10-31T12:30:00Z",
+            "description": "The session end time in UTC. Omitted when unavailable.",
+            "format": "date-time"
+          },
+          "createdTime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-10-31T12:00:00.123456Z",
+            "description": "The UTC session creation time, fixed for the life of the session."
+          },
+          "bookingStartTime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-10-31T12:00:05Z",
+            "description": "The device-reported session start time in UTC. Omitted until the device reports a start time."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "active",
+              "error"
+            ],
+            "example": "active",
+            "description": "The current state of the hot desk session."
+          },
+          "errorDescription": {
+            "type": "string",
+            "example": "Activation timed out.",
+            "description": "The error description, returned only when `status` is `error`."
           }
+        },
+        "example": {
+          "sessionId": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9IRFNFU1NJT04vMTExMTExMTEtMjIyMi00MzMzLTg0NDQtNTU1NTU1NTU1NTU1fDIwMjYtMTAtMzFUMTI6MDA6MDAuMTIzNDU2Wg==",
+          "workspaceId": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QTEFDRS8xMTExMTExMS0yMjIyLTQzMzMtODQ0NC01NTU1NTU1NTU1NTU=",
+          "personId": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QRU9QTEUvNjY2NjY2NjYtNzc3Ny00ODg4LTg5OTktYWFhYWFhYWFhYWFh",
+          "createdTime": "2026-10-31T12:00:00.123456Z",
+          "bookingStartTime": "2026-10-31T12:00:05Z",
+          "bookingEndTime": "2026-10-31T12:30:00Z",
+          "status": "active"
+        }
+      },
+      "StartHotDeskSessionRequest": {
+        "type": "object",
+        "required": [
+          "workspaceId",
+          "personId"
+        ],
+        "properties": {
+          "workspaceId": {
+            "type": "string",
+            "description": "The Webex workspace ID.",
+            "example": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QTEFDRS8xMTExMTExMS0yMjIyLTQzMzMtODQ0NC01NTU1NTU1NTU1NTU="
+          },
+          "personId": {
+            "type": "string",
+            "description": "The Webex person ID of the user to sign in.",
+            "example": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QRU9QTEUvNjY2NjY2NjYtNzc3Ny00ODg4LTg5OTktYWFhYWFhYWFhYWFh"
+          },
+          "sessionEndTime": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "UTC session end time, at least 1 minute after request acceptance and within the effective maximum sign-in duration. If omitted, the end time defaults to 24 hours after acceptance or the latest allowed end time, whichever comes first. Fractional seconds are truncated.",
+            "example": "2026-10-31T12:30:00Z"
+          }
+        },
+        "example": {
+          "workspaceId": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QTEFDRS8xMTExMTExMS0yMjIyLTQzMzMtODQ0NC01NTU1NTU1NTU1NTU=",
+          "personId": "Y2lzY29zcGFyazovL3VybjpURUFNOnVzLWVhc3QtMV9pbnQxMy9QRU9QTEUvNjY2NjY2NjYtNzc3Ny00ODg4LTg5OTktYWFhYWFhYWFhYWFh",
+          "sessionEndTime": "2026-10-31T12:30:00Z"
         }
       },
       "PutCommonLocationObject": {
